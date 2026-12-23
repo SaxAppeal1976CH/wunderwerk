@@ -1,5 +1,5 @@
 // Offline-Speicher: alle Dateien liegen nach dem ersten Start auf dem Gerät.
-const V = '9c18c83c5c40';
+const V = '4612ba0f35c1';
 const DATEIEN = [
 "./",
 "bilder/auto-klein.webp",
