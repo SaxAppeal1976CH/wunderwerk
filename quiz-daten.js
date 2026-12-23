@@ -89,5 +89,15 @@ window.QUIZ = [
 ['roboter', 'Was macht eine Schleife im Programm?', 'Sie wiederholt Befehle', 'So muss man denselben Befehl nicht zehnmal hinschreiben.', ['Sie löscht Befehle', 'Sie schaltet den Roboter aus']],
 ['roboter', 'Woher kommt das Wort «Roboter»?', 'Aus einem Theaterstück', 'Es stammt aus einem tschechischen Stück von 1920. «Robota» heisst Fronarbeit.', ['Aus einem Kinofilm', 'Von einer Autofirma']],
 ['roboter', 'Wozu braucht ein Roboter Sensoren?', 'Um seine Umgebung zu messen', 'Zum Beispiel Abstand, Licht oder Berührung.', ['Um sich zu bewegen', 'Um Strom zu speichern']],
-['roboter', 'Was ist ein «Bug»?', 'Ein Fehler im Programm', 'Das englische Wort heisst eigentlich Käfer.', ['Ein kleiner Roboter', 'Ein Befehl zum Drehen']]
+['roboter', 'Was ist ein «Bug»?', 'Ein Fehler im Programm', 'Das englische Wort heisst eigentlich Käfer.', ['Ein kleiner Roboter', 'Ein Befehl zum Drehen']],
+['raumfahrt', 'Warum fallen Satelliten nicht herunter?', 'Sie fallen immer an der Erde vorbei', 'Sie sind so schnell zur Seite unterwegs, dass sie die Erde nie treffen.', ['Dort oben gibt es keine Schwerkraft', 'Ihr Motor läuft die ganze Zeit']],
+['raumfahrt', 'Warum schweben Menschen in der Raumstation?', 'Die Station und alles darin fällt zusammen', 'Die Erde zieht dort oben noch fast 90 Prozent so stark wie bei uns.', ['Es gibt dort keine Schwerkraft', 'Der Anzug ist mit Gas gefüllt']],
+['raumfahrt', 'Wie oft umrundet die Raumstation die Erde an einem Tag?', '16-mal', 'Eine Runde dauert nur rund anderthalb Stunden.', ['Einmal', 'Viermal']],
+['raumfahrt', 'Warum hat eine grosse Rakete mehrere Stufen?', 'So wird sie leere Tanks los', 'Ein leerer Tank ist nur noch Ballast. Ohne ihn wird der Rest viel schneller.', ['Damit sie höher aussieht', 'Als Ersatz, falls eine kaputtgeht']],
+['raumfahrt', 'Wie schiebt sich eine Rakete im leeren All vorwärts?', 'Sie wirft Gas nach hinten', 'Das nennt man Rückstoss. Luft zum Abstossen braucht es nicht.', ['Sie stösst sich an der Luft ab', 'Sie lässt sich vom Wind tragen']],
+['raumfahrt', 'Wie viele Satelliten braucht dein Handy für den genauen Ort?', 'Vier', 'Drei für den Ort und einen, um die Uhr im Handy zu richten.', ['Einen', 'Zwanzig']],
+['raumfahrt', 'Wie oft kann man günstig zum Mars fliegen?', 'Etwa alle 26 Monate', 'Nur dann stehen Erde und Mars richtig zueinander.', ['Jeden Vollmond', 'Alle 10 Jahre']],
+['raumfahrt', 'Was stellte Buzz Aldrin 1969 vor der US-Flagge auf dem Mond auf?', 'Eine Folie aus Bern', 'Das Sonnenwindsegel der Universität Bern fing Teilchen von der Sonne auf.', ['Ein Fernrohr', 'Einen Fahnenmast aus Genf']],
+['raumfahrt', 'Warum reicht auf dem Mars ein Fallschirm nicht?', 'Die Luft ist zu dünn', 'Sie ist nur rund ein Hundertstel so dicht wie bei uns.', ['Es ist zu kalt', 'Der Wind ist zu stark']],
+['raumfahrt', 'Wer war der erste Schweizer im All?', 'Claude Nicollier', 'Er flog zwischen 1992 und 1999 viermal mit der Raumfähre.', ['Auguste Piccard', 'Marco Sieber']]
 ];
