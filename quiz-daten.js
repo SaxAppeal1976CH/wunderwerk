@@ -99,5 +99,15 @@ window.QUIZ = [
 ['raumfahrt', 'Wie oft kann man günstig zum Mars fliegen?', 'Etwa alle 26 Monate', 'Nur dann stehen Erde und Mars richtig zueinander.', ['Jeden Vollmond', 'Alle 10 Jahre']],
 ['raumfahrt', 'Was stellte Buzz Aldrin 1969 vor der US-Flagge auf dem Mond auf?', 'Eine Folie aus Bern', 'Das Sonnenwindsegel der Universität Bern fing Teilchen von der Sonne auf.', ['Ein Fernrohr', 'Einen Fahnenmast aus Genf']],
 ['raumfahrt', 'Warum reicht auf dem Mars ein Fallschirm nicht?', 'Die Luft ist zu dünn', 'Sie ist nur rund ein Hundertstel so dicht wie bei uns.', ['Es ist zu kalt', 'Der Wind ist zu stark']],
-['raumfahrt', 'Wer war der erste Schweizer im All?', 'Claude Nicollier', 'Er flog zwischen 1992 und 1999 viermal mit der Raumfähre.', ['Auguste Piccard', 'Marco Sieber']]
+['raumfahrt', 'Wer war der erste Schweizer im All?', 'Claude Nicollier', 'Er flog zwischen 1992 und 1999 viermal mit der Raumfähre.', ['Auguste Piccard', 'Marco Sieber']],
+['musik', 'Was ist Schall?', 'Luft, die zittert', 'Die Teilchen stossen sich gegenseitig an. So läuft eine Welle durch den Raum.', ['Unsichtbares Licht', 'Winzige Funken']],
+['musik', 'Wie schnell ist der Schall in der Luft?', '343 Meter pro Sekunde', 'Darum dauert es bei einem Kilometer rund drei Sekunden, bis der Donner kommt.', ['34 Meter pro Sekunde', 'So schnell wie das Licht']],
+['musik', 'Was heisst «eine Oktave höher»?', 'Es schwingt doppelt so schnell', 'Der Kammerton a hat 440 Schwingungen pro Sekunde, das nächste a hat 880.', ['Es ist doppelt so laut', 'Es dauert doppelt so lang']],
+['musik', 'Woran erkennst du eine Geige, ohne sie zu sehen?', 'An den Obertönen', 'Jedes Instrument mischt andere Töne dazu. Das gibt die Klangfarbe.', ['An der Lautstärke', 'An der Tonhöhe']],
+['musik', 'Wer erfand das Saxofon?', 'Adolphe Sax', 'Er kam aus Belgien und erhielt 1846 in Paris das Patent.', ['Johann Saxer', 'Ludwig van Beethoven']],
+['musik', 'Welche Töne kann ein Alphorn spielen?', 'Nur Naturtöne', 'Es hat keine Löcher und keine Ventile. Alles kommt von den Lippen.', ['Alle Töne wie ein Klavier', 'Nur einen einzigen']],
+['musik', 'Was macht der Sand auf einer klingenden Metallplatte?', 'Er sammelt sich, wo sie still steht', 'So entstehen Muster. Ernst Chladni zeigte das 1787.', ['Er schmilzt', 'Er sammelt sich, wo sie am stärksten wackelt']],
+['musik', 'Wo in der Schweiz wurde die Spieldose erfunden?', 'In Genf', 'Der Uhrmacher Antoine Favre baute sie 1796.', ['In Appenzell', 'In Lugano']],
+['musik', 'Wie macht ein Kopfhörer den Lärm im Flugzeug leiser?', 'Er spielt die umgekehrte Welle dazu', 'Trifft ein Berg auf ein gleich tiefes Tal, bleibt fast nichts übrig.', ['Er saugt die Luft ab', 'Er spielt einfach lauter']],
+['musik', 'Was wächst im Ohr nicht mehr nach?', 'Die Haarzellen', 'Darum lohnt sich Gehörschutz bei lauter Musik.', ['Das Ohrläppchen', 'Das Ohrenschmalz']]
 ];
