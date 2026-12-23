@@ -1,5 +1,5 @@
 // Offline-Speicher: alle Dateien liegen nach dem ersten Start auf dem Gerät.
-const V = '57684c2dd6c9';
+const V = '9c18c83c5c40';
 const DATEIEN = [
 "./",
 "bilder/auto-klein.webp",
@@ -48,8 +48,19 @@ const DATEIEN = [
 "quiz-daten.js",
 "start.css",
 "start.js",
+"stimme/liste.js",
 "suche-daten.js",
 "themen.js",
+"themen/auto-buehne.js",
+"themen/auto-daten.js",
+"themen/auto-duell.js",
+"themen/auto-form.js",
+"themen/auto-lehre.js",
+"themen/auto-liste.js",
+"themen/auto-modelle.js",
+"themen/auto-modelle2.js",
+"themen/auto-verkehr.js",
+"themen/auto-zeit.js",
 "themen/bahnen-daten.js",
 "themen/erdinneres-daten.js",
 "themen/erdinneres-lehre.js",
@@ -193,15 +204,23 @@ const DATEIEN = [
 "themen/rennauto-runde.js",
 "themen/rennauto.css",
 "themen/rennauto.html",
+"themen/rennauto/benz.webp",
 "themen/rennauto/boxenstopp.webp",
 "themen/rennauto/bremse.webp",
 "themen/rennauto/differenzial.webp",
+"themen/rennauto/einzelstueck.webp",
+"themen/rennauto/elektro.webp",
 "themen/rennauto/federung.webp",
+"themen/rennauto/fliessband.webp",
 "themen/rennauto/fluegel.webp",
 "themen/rennauto/formel.webp",
 "themen/rennauto/getriebe.webp",
 "themen/rennauto/hybrid.webp",
+"themen/rennauto/hypercar.webp",
+"themen/rennauto/kaefer.webp",
+"themen/rennauto/knautsch.webp",
 "themen/rennauto/lenkrad.webp",
+"themen/rennauto/lkw.webp",
 "themen/rennauto/reifen.webp",
 "themen/rennauto/sicherheit.webp",
 "themen/rennauto/simulator.webp",
@@ -245,20 +264,20 @@ const DATEIEN = [
 "themen/ziel.js",
 "vollbild.js"
 ];
-const C = 'wissen-' + V, F = 'wissen-schrift', B = 'wissen-bilder-1';
+const C = 'wissen-' + V, F = 'wissen-schrift', B = 'wissen-bilder-1', S = 'wissen-stimme-1';
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(C).then(c => c.addAll(DATEIEN.map(d => new Request(d, {cache: 'reload'})))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('wissen-') && k !== C && k !== F && k !== B).map(k => caches.delete(k))))
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('wissen-') && k !== C && k !== F && k !== B && k !== S).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
   const r = e.request;
   if (r.method !== 'GET') return;
   const u = new URL(r.url);
-  if (u.origin === location.origin && /_4k\.jpg$/.test(u.pathname)) {
-    e.respondWith(caches.open(B).then(c => c.match(r).then(t => t || fetch(r).then(n => { if (n.ok) c.put(r, n.clone()); return n; }))));
+  if (u.origin === location.origin && /(_4k\.jpg|\.m4a)$/.test(u.pathname)) {
+    e.respondWith(caches.open(/m4a$/.test(u.pathname) ? S : B).then(c => c.match(r).then(t => t || fetch(r).then(n => { if (n.ok) c.put(r, n.clone()); return n; }))));
   } else if (u.origin === location.origin) {
     e.respondWith(caches.open(C).then(c => c.match(r, {ignoreSearch: true})).then(t => t || fetch(r)));
   } else if (/(^|\.)fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)) {

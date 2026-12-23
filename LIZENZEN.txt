@@ -11,4 +11,5 @@ Bahnen und Mondknoten: NASA/JPL Horizons.
 Ortslisten: swisstopo (amtliches Ortschaftenverzeichnis) und GeoNames (Creative Commons BY 4.0); gekürzt.
 
 Schriften: Barlow, Cinzel und Jost über Google Fonts (SIL Open Font License).
+Stimme: künstlich erzeugt mit Qwen3-TTS (Apache-Lizenz 2.0), keine echte Person.
 Alles Übrige: eigene Arbeit.

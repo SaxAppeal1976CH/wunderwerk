@@ -95,5 +95,5 @@ simulator: {n: 'Fahrsimulator', art: 'Rennen ohne Risiko', kurz: 'Das Rig zu Hau
   w: ['2011 gewann der Brite Jann Mardenborough einen Wettbewerb in einem Rennspiel. Danach fuhr er echte Rennen, auch in Le Mans.', 'Formel-1-Teams haben eigene Simulatoren, so gross wie eine Turnhalle.', 'Strecken wie die Nordschleife wurden mit Lasern vermessen. Jede Bodenwelle ist auf wenige Millimeter genau dabei.', 'Wird dir schlecht, streiten Augen und Gleichgewicht: Die Augen sehen Kurven, das Innenohr spürt nichts.', 'Im Simulator fehlt vor allem eines: die Angst. Darum sind manche dort schneller als auf der echten Strecke.']}
 };
 window.RennTexte = T;
-window.SchauDaten = {id: 'rennauto', T, liste: 'Modelle zum Hineinschauen', start: 'runde', FOLGE: ['formel', 'fluegel', 'unterboden', 'reifen', 'bremse', 'federung', 'hybrid', 'getriebe', 'differenzial', 'sicherheit', 'lenkrad', 'boxenstopp', 'simulator'].filter(id => T[id] && window.SchauModelle[id]), modi: {}};
+window.SchauDaten = {id: 'rennauto', T, liste: 'Modelle zum Hineinschauen', start: 'zeit', FOLGE: ['formel', 'fluegel', 'unterboden', 'reifen', 'bremse', 'federung', 'hybrid', 'getriebe', 'differenzial', 'sicherheit', 'lenkrad', 'boxenstopp', 'simulator'].filter(id => T[id] && window.SchauModelle[id]), modi: {}};
 })();

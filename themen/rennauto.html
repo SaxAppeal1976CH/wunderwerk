@@ -2,7 +2,7 @@
 <html lang="de-CH">
 <head>
 <meta charset="utf-8">
-<title>Rennauto – Wunderwerk</title>
+<title>Automobil – Wunderwerk</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
 <meta name="theme-color" content="#03101c">
 <link rel="icon" type="image/png" href="../bilder/symbol-192.png">
@@ -15,16 +15,18 @@
 <link rel="stylesheet" href="schau.css">
 <link rel="stylesheet" href="rennauto.css">
 </head>
-<body class="laden" data-modus="runde">
-<canvas id="all" aria-label="Rennauto in 3D"></canvas>
+<body class="laden" data-modus="zeit">
+<canvas id="all" aria-label="Automobil in 3D"></canvas>
 <svg id="linien" aria-hidden="true"></svg>
 <div id="marken"></div>
 <header id="kopf">
   <button class="rund" data-a="zurueck" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-  <div class="titel"><small>Wissen</small><h1>Rennauto</h1></div>
+  <div class="titel"><small>Wissen</small><h1>Automobil</h1></div>
   <nav>
     <span class="wahl">
-      <button class="pille" data-m="runde"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4.500h14l-2.500 4 2.500 4H5M9.700 4.500v8M14.300 4.500v8M5 8.500h11.500"/></svg><span>Runde</span></button>
+      <button class="pille" data-m="zeit"><svg viewBox="0 0 24 24"><path d="M3.500 20.500h17M5.500 20.500v-3M10 20.500v-5M14.500 20.500v-8M19 20.500V4.500M4 13.500c6-.5 10-3 12.500-9.500"/></svg><span>Zeitreise</span></button>
+      <button class="pille" data-m="verkehr"><svg viewBox="0 0 24 24"><rect x="8" y="2.500" width="8" height="19" rx="3.500"/><circle cx="12" cy="7" r="1.800"/><circle cx="12" cy="12" r="1.800"/><circle cx="12" cy="17" r="1.800"/></svg><span>Verkehr</span></button>
+      <button class="pille" data-m="runde"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4.500h14l-2.500 4 2.500 4H5M9.700 4.500v8M14.300 4.500v8M5 8.500h11.500"/></svg><span>Rennen</span></button>
       <button class="pille" data-m="modell"><svg viewBox="0 0 24 24"><circle cx="6.500" cy="16" r="3"/><circle cx="17.500" cy="16" r="3"/><path d="M9.500 16h5M3.500 15.500L2.500 11l6-1 3-3h4l1.500 4 4.500 1.500v3"/></svg><span>Modelle</span></button>
     </span>
     <button class="pille" data-a="lehre"><svg viewBox="0 0 24 24"><path d="M4 5.500c3-1 5.500-.8 8 1 2.500-1.800 5-2 8-1V18c-3-1-5.500-.8-8 1-2.500-1.800-5-2-8-1zM12 6.500V19"/></svg><span>Erklärung</span></button>
@@ -45,7 +47,7 @@
 </section>
 <nav id="leiste" aria-label="Ablauf"></nav>
 <aside id="tafel" aria-live="polite"><button class="rund zu" data-a="zu" aria-label="Schliessen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="inhalt"></div></aside>
-<div id="vorhang"><div><i class="welle"></i><b>Rennauto</b></div></div>
+<div id="vorhang"><div><i class="welle"></i><b>Automobil</b></div></div>
 <script src="../vollbild.js"></script>
 <script src="gemeinsam.js"></script>
 <script src="regler.js"></script>
@@ -54,10 +56,20 @@
 <script src="schau-form.js"></script>
 <script src="rennauto-modelle.js"></script>
 <script src="rennauto-modelle2.js"></script>
+<script src="auto-form.js"></script>
+<script src="auto-liste.js"></script>
+<script src="auto-modelle.js"></script>
+<script src="auto-modelle2.js"></script>
 <script src="rennauto-daten.js"></script>
+<script src="auto-daten.js"></script>
 <script src="rennauto-runde.js"></script>
+<script src="auto-buehne.js"></script>
+<script src="auto-zeit.js"></script>
+<script src="auto-duell.js"></script>
+<script src="auto-verkehr.js"></script>
 <script src="schau-lehre.js"></script>
 <script src="rennauto-lehre.js"></script>
+<script src="auto-lehre.js"></script>
 <script src="schau.js"></script>
 <script src="ziel.js"></script>
 </body>

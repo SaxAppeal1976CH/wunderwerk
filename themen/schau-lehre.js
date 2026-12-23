@@ -29,7 +29,7 @@ function starte(root) { // alle Bilder in der Tafel zum Leben erwecken
   }
 }
 window.SchauLehre = {PI, sin, cos, klemm, mix, st, zufall, komma, zahl, rgb, m3, rund, tab, txt, passt, verlauf, pfeil, linie, punkt, fuss, P, fig, leute, knopf, starte,
-  setze(a, b, c) { TH = a; F = b; I = c; }, get TH() { return TH; }, get F() { return F; },
+  setze(a, b, c) { TH = a; F = b; I = c; }, get TH() { return TH; }, get F() { return F; }, get I() { return I; },
   uebersicht: () => `<div class="art">Zum Ausprobieren</div><h2>Erklärung</h2><ul class="themen">${TH.map(t => knopf(t[0])).join('')}</ul>`,
   seite: id => { const i = TH.findIndex(t => t[0] === id), t = TH[i], a = TH[(i + TH.length - 1) % TH.length], b = TH[(i + 1) % TH.length]; return `<div class="art">Erklärung</div><h2>${t[1]}</h2><button class="vorlesen" data-lies>${LAUT}<span>Vorlesen</span></button>${t[3]()}<button class="pille voll" data-th="">Alle Themen</button><div class="pfeile"><button class="pille" data-th="${a[0]}">‹ ${a[1]}</button><button class="pille" data-th="${b[0]}">${b[1]} ›</button></div>`; }};
 })();
