@@ -112,6 +112,8 @@ void main(){
  else if(uMus==13){ float y=vL.y*.105+rau(vL*vec3(.011,.016,.011))*2.1,b=floor(y),q=y-b; F*=(.66+.62*h31(vec3(b,1.,2.)))*(1.-.42*smoothstep(.10,.0,q))*(.86+.28*rau(vL*vec3(.22,.95,.22))); n=normalize(n+(rau(vL*vec3(.3,.8,.3))-.5)*.22); }
  else if(uMus==14){ vec3 q=vL*uTief; float t=uZeit*uLauf,w=rau(q*.9+vec3(t*.21,-t*.55,3.)),a=rau(q*1.9+vec3(w*2.3,-t+w*1.4,t*.17)),r=1.-abs(2.*rau(q*3.1+vec3(a*1.7,-t*1.3,w*2.))-1.); gz*=.42+1.15*a*a+.30*w*r; F*=.6+.6*a; }
  else if(uMus==15){ float a=rau(vL*.50),b=rau(vL*1.15+7.),d=rau(vL*.82+31.); F*=.74+.50*a; F=mix(F,F*.30,smoothstep(.66,.76,b)); F=mix(F,vec3(.60,.47,.42),.42*smoothstep(.64,.76,d)); n=normalize(n+(rau(vL*.9)-.5)*.24); }
+ // 16 Landschaft: uTief 2 Himmel, 1 fertig beleuchtete Karte, 0 Farbe aus der Karte; uLauf = Dunst, uGlut = Dunstfarbe
+ else if(uMus==16){ if(uTief>1.5){ o=vec4(textureLod(uK,vT,0.).rgb+(h31(vec3(gl_FragCoord.xy,1.))-.5)/170.,uAl); return; } if(uTief>.5){ float w=length(uAuge-vW); vec3 k=pow(texture(uK,vT).rgb,vec3(2.2))*mix(1.,.80+.40*rau(vW*.42),smoothstep(700.,60.,w))*(.40+.60*schatten()); k=mix(uGlut,k,exp(-pow(w*uLauf,1.4))); o=vec4(pow(k,vec3(1./2.2)),1.); return; } F=pow(textureLod(uK,vT,0.).rgb,vec3(2.2)); gz=vec3(0.); }
  float gl=0.; if(uMus==11) gl=1.;
  if(uMus==8){ float k=dot(n,v); if(k<.25) n=normalize(n+v*(.25-k)); } if(dot(vN,v)<0.) n=-n; { float q=dot(n,v); if(q<.01) n=normalize(n+v*(.01-q)); } float nv=max(dot(n,v),.02); vec3 f0=mix(vec3(.045),F,me),r=normalize(reflect(-v,n)+(vW-uMi)*.0040/(1.+length(vW-uMi)/110.)); float an=1.; if(me>.5&&!schnitt&&abs(vNL.z)>.97&&uMus!=3){ vec3 q=mat3(uM3)*vec3(vL.xy,0.); float l=length(q); q/=l+.001; float w=abs(dot(q,normalize(vec3(uLicht.x,uLicht.y,uLicht.z)))); an=mix(.8,.34+1.25*w*w*w,smoothstep(3.,14.,l)); an*=.94+.12*rau(vec3(l*2.6,1.,2.)); }
  float s=schatten(),nl=max(dot(n,uLicht),0.),tief=uMus==10?1.:mix(1.,.62,uTief*smoothstep(-4.,-85.,vL.z)); vec3 h=normalize(uLicht+v); float nh=max(dot(n,h),0.),a2=max(ra*ra,.02); a2*=a2; float dd=nh*nh*(a2-1.)+1.,D=a2/(3.1416*dd*dd);
@@ -120,7 +122,7 @@ void main(){
  c+=studio(r,ra)*fr*tief*(.42+.58*s)*an; c+=fr*min(D,12.)*.16*nl*s*vec3(1.5,1.42,1.3)*tief;
  vec3 zl=uLP-vW; float ld=dot(zl,zl); c+=uBl*uLF*(F*.9+.04)*(.22+max(dot(n,normalize(zl)),0.))/(1.+ld*.0017);
  c+=gz; if(uWahl>.5){ c=c*1.30+vec3(1.,.70,.26)*(.035+.80*pow(1.-nv,2.4)); } else if(uWahl<0.) c=mix(c,mix(vec3(dot(c,vec3(.3,.59,.11))),c,.45)*.26,-uWahl);
- c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14); float al=uAl; if(gl>.5) al=clamp(uAl+.72*pow(1.-nv,2.4)+.55*smoothstep(.55,1.2,max(c.r,max(c.g,c.b))),0.,.96); if(uMus==8) al=clamp(uAl+.32*pow(1.-nv,2.6),0.,1.); o=vec4(pow(clamp(c,0.,1.),vec3(1./2.2)),al); }`;
+ c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14); if(uMus==16) c=mix(uGlut,c,exp(-pow(length(uAuge-vW)*uLauf,1.4))); float al=uAl; if(gl>.5) al=clamp(uAl+.72*pow(1.-nv,2.4)+.55*smoothstep(.55,1.2,max(c.r,max(c.g,c.b))),0.,.96); if(uMus==8) al=clamp(uAl+.32*pow(1.-nv,2.6),0.,1.); o=vec4(pow(clamp(c,0.,1.),vec3(1./2.2)),al); }`;
 const SCHATTEN_V = V3 + `layout(location=0) in vec3 aP; uniform mat4 uSM,uM; void main(){ gl_Position=uSM*uM*vec4(aP,1.); }`, LEER_F = V3 + 'uniform vec4 uId; out vec4 o; void main(){ float z=gl_FragCoord.z*255.; o=vec4(uId.r,floor(z)/255.,fract(z),1.); }';
 const NUMMER_V = V3 + `layout(location=0) in vec3 aP; uniform mat4 uVP,uM; void main(){ gl_Position=uVP*uM*vec4(aP,1.); }`;
 const GRUND_V = V3 + `out vec2 vU; void main(){ vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.); vU=p; gl_Position=vec4(p,1.,1.); }`;
@@ -148,14 +150,14 @@ window.MotorBild = function (cv) {
 
   // Weltkarte für die Erdkugel (Muster 12), wird erst auf Wunsch geladen
   const kt = gl.createTexture(); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, kt); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([24, 62, 110, 255])); for (const [k, w] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.REPEAT], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, w); gl.activeTexture(gl.TEXTURE0);
-  function karte(url) { return new Promise(r => { const b = new Image(); b.onload = () => { gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, kt); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, b); gl.activeTexture(gl.TEXTURE0); r(true); }; b.onerror = () => r(false); b.src = url; }); }
+  function karte(url, stufen) { return new Promise(r => { const b = new Image(); b.onload = () => { gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, kt); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, b); if (stufen) { const x = gl.getExtension('EXT_texture_filter_anisotropic'); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); if (x) gl.texParameterf(gl.TEXTURE_2D, x.TEXTURE_MAX_ANISOTROPY_EXT, 8); } gl.activeTexture(gl.TEXTURE0); r(true); }; b.onerror = () => r(false); b.src = url; }); }
   const S = {W: 1, H: 1, dpr: 1, vp: M.ein(), auge: [0, 0, 1000], tan: .2};
   function groesse() { S.dpr = Math.min(2, window.devicePixelRatio || 1); S.W = innerWidth; S.H = innerHeight; const w = Math.round(S.W * S.dpr), h = Math.round(S.H * S.dpr); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } }
   // Kamera schaut auf «ziel»; ox/oy verschieben die Bildmitte (-1 … 1)
   function kamera(ziel, gier, nick, dist, fov, ox = 0, oy = 0, asp = S.W / S.H, nah = 0, fern = 0) {
     const f = [-sin(gier) * cos(nick), -sin(nick), -cos(gier) * cos(nick)], a = ziel.map((x, i) => x - f[i] * dist), r = eins(kreuz(f, [0, 1, 0])), u = kreuz(r, f), t = Math.tan(fov / 2), n = nah || Math.max(20, dist - 760), w = fern || dist + 2800;
     const pr = [1 / (t * asp), 0, 0, 0, 0, 1 / t, 0, 0, -ox, -oy, -(w + n) / (w - n), -1, 0, 0, -2 * w * n / (w - n), 0], d = (p, q) => p[0] * q[0] + p[1] * q[1] + p[2] * q[2];
-    S.vp = M.mal(pr, [r[0], u[0], -f[0], 0, r[1], u[1], -f[1], 0, r[2], u[2], -f[2], 0, -d(r, a), -d(u, a), d(f, a), 1]); S.auge = a; S.nf = [n, w]; S.tan = t; S.r = r; S.u = u; S.f = f; const g = gier + .3, c = cos(g), s = sin(g); LICHT = [L0[0] * c + L0[2] * s, L0[1], L0[2] * c - L0[0] * s]; DR = [c, s];
+    S.vp = M.mal(pr, [r[0], u[0], -f[0], 0, r[1], u[1], -f[1], 0, r[2], u[2], -f[2], 0, -d(r, a), -d(u, a), d(f, a), 1]); S.auge = a; S.nf = [n, w]; S.tan = t; S.r = r; S.u = u; S.f = f; const g = gier + .3, c = cos(g), s = sin(g); LICHT = S.sonne || [L0[0] * c + L0[2] * s, L0[1], L0[2] * c - L0[0] * s]; DR = [c, s];
   }
   const aufBild = p => { const m = S.vp, w = m[3] * p[0] + m[7] * p[1] + m[11] * p[2] + m[15]; return {x: ((m[0] * p[0] + m[4] * p[1] + m[8] * p[2] + m[12]) / w * .5 + .5) * S.W, y: (.5 - (m[1] * p[0] + m[5] * p[1] + m[9] * p[2] + m[13]) / w * .5) * S.H, w}; };
   const L0 = eins([-.42, .78, .62]); let LICHT = L0, DR = [1, 0];

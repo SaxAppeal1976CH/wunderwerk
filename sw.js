@@ -1,5 +1,5 @@
 // Offline-Speicher: alle Dateien liegen nach dem ersten Start auf dem Gerät.
-const V = '72eecedb671d';
+const V = '52d4cc757ace';
 const DATEIEN = [
 "./",
 "bilder/auto-klein.webp",
@@ -141,6 +141,26 @@ const DATEIEN = [
 "themen/planeten/uranus_2k.jpg",
 "themen/planeten/venus_2k.jpg",
 "themen/regler.js",
+"themen/rennauto-daten.js",
+"themen/rennauto-lehre.js",
+"themen/rennauto-modelle.js",
+"themen/rennauto-modelle2.js",
+"themen/rennauto-runde.js",
+"themen/rennauto.css",
+"themen/rennauto.html",
+"themen/rennauto/boxenstopp.webp",
+"themen/rennauto/bremse.webp",
+"themen/rennauto/differenzial.webp",
+"themen/rennauto/federung.webp",
+"themen/rennauto/fluegel.webp",
+"themen/rennauto/formel.webp",
+"themen/rennauto/getriebe.webp",
+"themen/rennauto/hybrid.webp",
+"themen/rennauto/lenkrad.webp",
+"themen/rennauto/reifen.webp",
+"themen/rennauto/sicherheit.webp",
+"themen/rennauto/simulator.webp",
+"themen/rennauto/unterboden.webp",
 "themen/roboter-regeln.js",
 "themen/roboter-szene.js",
 "themen/roboter.css",

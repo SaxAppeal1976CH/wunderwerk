@@ -61,6 +61,8 @@ function bild(jetzt) {
 let altW = '', altP = -1;
 function anzeige() {
   const w = m.werte ? m.werte(rest(V.s, m.N), V.t).map(([a, b]) => `<span><em>${a}</em>${b}</span>`).join('') : ''; if (w !== altW) { altW = w; WT.innerHTML = w; } const p = phase(), f = V.halt ? klemm((V.s - V.halt.an) / (V.halt.bis - V.halt.an)) : rest(V.s, m.N) - p; if (p !== altP) { altP = p; KL.textContent = T[V.id].ph[p][1]; $$('button', leiste).forEach((b, i) => { b.classList.toggle('an', i === p); if (i !== p) b.style.setProperty('--p', 0); }); if (offen && offen.r === 'ablauf') $$('.ablauf button', innen).forEach((b, i) => b.classList.toggle('an', i === p)); } const b = leiste.children[p]; if (b) b.style.setProperty('--p', klemm(f).toFixed(3));
+  // Regler, die das Modell selber bewegt, laufen sichtbar mit
+  if (m.z && offen && offen.art === 'modell' && offen.id === V.id && T[V.id].tu) for (const r of $$('input[data-tur]', innen)) { const z = m.z[r.dataset.tur], q = T[V.id].tu.find(q => q.k === r.dataset.tur); if (q && typeof z === 'number' && Math.abs(z - r.value) > (q.bis - q.von) / 200 + (q.schritt || 0)) { r.value = z; r.previousElementSibling.lastElementChild.textContent = q.text(z); } }
   const s = $('[data-tusatz]', innen); if (s && m.satz) { const q = m.satz(); if (s.dataset.alt !== q) { s.dataset.alt = q; s.innerHTML = q; } }
 }
 function leisteBauen() { leiste.innerHTML = V.modus === 'modell' ? T[V.id].ph.map((p, i) => `<button data-ph="${i}" style="--tf:${T[V.id].f0}"><i>${i + 1}</i><b>${p[0]}</b></button>`).join('') : ''; altP = -1; altW = ''; if (V.modus === 'modell') { GR.textContent = T[V.id].n; zeitEl.style.setProperty('--zf', T[V.id].f0); } }
