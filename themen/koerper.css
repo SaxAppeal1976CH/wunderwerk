@@ -50,6 +50,7 @@ details .teile{padding-bottom:16px}
 @media (max-height:560px) and (orientation:landscape){.thema #tempotext span:not(:nth-child(2)){display:none}.thema .tempo span#tempotext{justify-content:center}.themen{gap:7px}.themen button{min-height:48px;grid-template-columns:28px minmax(0,1fr);gap:8px;padding:6px 8px;font-size:14.5px}.themen svg{width:28px;height:28px}#tafel,#tafel.kurz{height:auto}#tafel.kurz .inhalt{max-height:calc(100vh - 20px)}body:not(.thema) .tempo{width:210px}body:not(.thema) .tempo span#tempotext{font-size:12px}#leiste button.sch svg{width:27px}#leiste button.sch{min-width:58px}#leiste button:not(.sch) svg{width:27px}}
 @media (max-height:560px) and (max-width:780px) and (orientation:landscape){body:not(.thema) .tempo{width:150px}#leiste button.sch{min-width:46px}#zeit .datum small{min-height:0}}
 @media (min-width:1600px) and (min-height:1000px),(min-width:1000px) and (min-height:1600px){.themen button{font-size:19px;min-height:84px}.tat .pille{font-size:18px}summary{font-size:24px;min-height:62px}summary small{font-size:17px}}
+@media (max-width:400px){.tempo{min-width:0;margin-left:4px}.thema .tempo span#tempotext{font-size:12.5px}}
 .ohneablauf .steuer{display:none!important}
 #lupe{position:fixed;z-index:4;margin:0;left:max(24px,env(safe-area-inset-left));top:clamp(104px,12.5vh,150px);width:clamp(170px,14.5vw,300px);text-align:center;pointer-events:none;opacity:0;transform:scale(.7);transform-origin:0 0;transition:opacity .35s,transform .45s cubic-bezier(.2,1.3,.4,1)}
 #lupe.da{opacity:1;transform:none}

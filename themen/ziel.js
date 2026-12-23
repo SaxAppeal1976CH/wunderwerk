@@ -16,6 +16,9 @@ const SPRUNG = {
   },
   meer() {
     const M = window.__meer; if (Z[0] === 'tier') M.waehle(Z[1]); else if (Z[0] === 'lehre') M.lehreTafel(Z[1]); else if (Z[0] === 'karte') M.modus(Z[1], () => window.MeerGlobus.kapitel(Z[2]));
+  },
+  wetter() {
+    const M = window.__wetter; if (Z[0] === 'szene') { M.szene(Z[1]); if (Z[2]) setTimeout(() => M.fokus(+Z[2]), 1700); } else if (Z[0] === 'lehre') M.lehreTafel(Z[1]); else if (Z[0] === 'karte') M.modus(Z[1], () => window.WetterGlobus.kapitel(Z[2]));
   }
 };
 if (SPRUNG[seite]) warte(() => window.__ready, () => setTimeout(() => { try { SPRUNG[seite](); window.__gezeigt = true; } catch (e) { console.error(e); } }, 250));

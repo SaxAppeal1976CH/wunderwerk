@@ -102,14 +102,19 @@ void main(){
  else if(uMus==3){ float w=fract(vT.x/3.1)-.5; vec3 t=normalize(cross(n,dFdx(vW)*1e-4+vec3(.001,.002,1.))); n=normalize(n+t*w*1.15); F*=1.-.62*smoothstep(.33,.5,abs(w)); }
  else if(uMus==4){ float w=fract((vT.x+uLauf)/8.); F*=.55+.6*smoothstep(.12,.2,abs(w-.5)); }
  else if(uMus==5){ vec2 q=abs(vL.xy); float k=abs(vNL.z)>.7?max(q.x-8.,q.y-uLauf):vT.y, w=fract(k/2.05)-.5; F*=(1.-.66*smoothstep(.30,.5,abs(w)))*(.9+.2*h31(vec3(floor(k/2.05),2.,3.))); if(abs(vNL.z)<.7){ vec3 t=normalize(mat3(uM3)*vec3(0,0,1)); n=normalize(n+t*w*1.1); } }
+ else if(uMus==6){ vec3 q=uLauf<.5?vL:(uLauf<1.5?vL.yxz:vL.zyx); float g=rau(vec3(q.x*.005,q.y*.040,q.z*.040)),j=fract((q.y*.8+q.z*.6)*.040+g*2.4),w=smoothstep(.0,.8,j)*smoothstep(1.,.84,j),f=rau(vec3(q.x*.030,q.y*1.1,q.z*1.1)); F*=mix(vec3(1.14,1.10,1.05),vec3(.60,.52,.45),w*.8)*(.78+.40*f); ra+=.14*(f-.5); n=normalize(n+(f-.5)*.09); }
+ else if(uMus==7){ vec3 a=abs(vNL); vec2 q=a.y>.6?vL.xz:a.x>a.z?vL.zy:vL.xy; float r=floor(q.y/20.); vec2 b=vec2(q.x/42.+.5*mod(r,2.),q.y/20.),c=abs(fract(b)-.5); float fu=max(smoothstep(.455,.49,c.x),smoothstep(.41,.48,c.y)); F*=mix(.70+.55*h31(vec3(floor(b),3.)),.42,fu)*(.78+.44*rau(vL*.22)); n=normalize(n+(rau(vL*.45)-.5)*.40); }
+ else if(uMus==8){ vec3 q=vW*.045; float t=uZeit*(.6+uLauf),e=.5,a=rau(q+vec3(-t,t*.6,t*.3)),b=rau(q*2.3+vec3(t,t,-t)); n=normalize(n+vec3(rau(q+vec3(e-t,t*.6,t*.3))-a,0.,rau(q+vec3(-t,t*.6,e+t*.3))-a)*.9+(b-.5)*.10); F*=.86+.30*b; }
+ else if(uMus==10){ vec2 q=vT/uTief; float z=floor(q.y/4.6),y=fract(q.y/4.6),w=floor(q.x/1.25),b=h31(vec3(w,z,1.)),wo=step(.17,h31(vec3(floor(q.x/1.25/5.3+z*.37),w-floor(w/6.)*6.,z+9.)))*step(.13,b); float m=smoothstep(.20,.28,y)*smoothstep(.80,.70,y)*wo*(.35+.65*step(.32,fract(q.x/1.25)))*step(.24+.5*step(.72,b)*step(.5,y),.9); F=mix(F,vec3(.028,.026,.030),m*uLauf); }
+ float gl=0.; if(uMus==11) gl=1.;
  if(dot(n,v)<0.) n=-n; float nv=max(dot(n,v),.02); vec3 f0=mix(vec3(.045),F,me),r=normalize(reflect(-v,n)+(vW-uMi)*.0040/(1.+length(vW-uMi)/110.)); float an=1.; if(me>.5&&!schnitt&&abs(vNL.z)>.97&&uMus!=3){ vec3 q=mat3(uM3)*vec3(vL.xy,0.); float l=length(q); q/=l+.001; float w=abs(dot(q,normalize(vec3(uLicht.x,uLicht.y,uLicht.z)))); an=mix(.8,.34+1.25*w*w*w,smoothstep(3.,14.,l)); an*=.94+.12*rau(vec3(l*2.6,1.,2.)); }
- float s=schatten(),nl=max(dot(n,uLicht),0.),tief=mix(1.,.62,uTief*smoothstep(-4.,-85.,vL.z)); vec3 h=normalize(uLicht+v); float nh=max(dot(n,h),0.),a2=max(ra*ra,.02); a2*=a2; float dd=nh*nh*(a2-1.)+1.,D=a2/(3.1416*dd*dd);
+ float s=schatten(),nl=max(dot(n,uLicht),0.),tief=uMus==10?1.:mix(1.,.62,uTief*smoothstep(-4.,-85.,vL.z)); vec3 h=normalize(uLicht+v); float nh=max(dot(n,h),0.),a2=max(ra*ra,.02); a2*=a2; float dd=nh*nh*(a2-1.)+1.,D=a2/(3.1416*dd*dd);
  vec3 fr=f0+(max(vec3(1.-ra),f0)-f0)*pow(1.-nv,5.); float hof=mix(.55,1.,clamp(.5+.5*n.y+.25*n.z,0.,1.));
  vec3 c=F*(1.-me)*(mix(vec3(.085,.088,.115),vec3(.27,.28,.33),.5+.5*n.y)*hof*(.55+.45*s)*tief+vec3(1.55,1.48,1.36)*nl*s*tief);
  c+=studio(r,ra)*fr*tief*(.42+.58*s)*an; c+=fr*min(D,12.)*.16*nl*s*vec3(1.5,1.42,1.3)*tief;
  vec3 zl=uLP-vW; float ld=dot(zl,zl); c+=uBl*uLF*(F*.9+.04)*(.22+max(dot(n,normalize(zl)),0.))/(1.+ld*.0017);
  c+=uGlut; if(uWahl>.5){ c=c*1.30+vec3(1.,.70,.26)*(.035+.80*pow(1.-nv,2.4)); } else if(uWahl<0.) c=mix(c,mix(vec3(dot(c,vec3(.3,.59,.11))),c,.45)*.26,-uWahl);
- c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14); o=vec4(pow(clamp(c,0.,1.),vec3(1./2.2)),uAl); }`;
+ c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14); float al=uAl; if(gl>.5) al=clamp(uAl+.72*pow(1.-nv,2.4)+.55*smoothstep(.55,1.2,max(c.r,max(c.g,c.b))),0.,.96); if(uMus==8) al=clamp(uAl+.32*pow(1.-nv,2.6),0.,1.); o=vec4(pow(clamp(c,0.,1.),vec3(1./2.2)),al); }`;
 const SCHATTEN_V = V3 + `layout(location=0) in vec3 aP; uniform mat4 uSM,uM; void main(){ gl_Position=uSM*uM*vec4(aP,1.); }`, LEER_F = V3 + 'uniform vec4 uId; out vec4 o; void main(){ float z=gl_FragCoord.z*255.; o=vec4(uId.r,floor(z)/255.,fract(z),1.); }';
 const NUMMER_V = V3 + `layout(location=0) in vec3 aP; uniform mat4 uVP,uM; void main(){ gl_Position=uVP*uM*vec4(aP,1.); }`;
 const GRUND_V = V3 + `out vec2 vU; void main(){ vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.); vU=p; gl_Position=vec4(p,1.,1.); }`;

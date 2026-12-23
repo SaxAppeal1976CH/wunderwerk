@@ -15,7 +15,7 @@ window.THEMEN = [
   {id: 'urzeit', n: 'Urzeit', b: 'dino', s: 'Dinosaurier und das Leben davor.', z: [['66 Millionen', 'Jahre seit dem Ende der Dinosaurier'], ['230 Millionen', 'Jahre seit den ersten Dinosauriern'], ['300 000', 'Jahre gibt es uns']]},
   {id: 'tierwelt', n: 'Tierwelt', b: 'pinguin', s: 'Die Schnellsten, Grössten und Klügsten.', z: [['100 km/h', 'rennt ein Gepard'], ['6 m', 'hoch wird eine Giraffe'], ['1,2 m', 'gross ist ein Kaiserpinguin']]},
   {id: 'erdinneres', n: 'Erdinneres', b: 'erde', s: 'Vulkane, Beben und wandernde Kontinente.', z: [['6371 km', 'bis zum Mittelpunkt der Erde'], ['5200 °C', 'heiss ist der Erdkern'], ['12 km', 'tief ist das tiefste Bohrloch']]},
-  {id: 'wetter', n: 'Erde & Wetter', b: 'wetter', s: 'Wolken, Blitze, Stürme und Klima.', z: [['30 000 °C', 'heiss wird ein Blitz'], ['56,7 °C', 'höchste gemessene Temperatur'], ['−89,2 °C', 'tiefste Temperatur']]},
+  {id: 'wetter', n: 'Erde & Wetter', b: 'wetter', hin: 'themen/wetter.html', s: 'Wolken, Blitze, Stürme und Klima.', z: [['30 000 °C', 'heiss wird ein Blitz'], ['56,7 °C', 'höchste gemessene Temperatur'], ['−89,2 °C', 'tiefste Temperatur']]},
   {id: 'roboter', n: 'Roboter', b: 'roboter', hin: 'themen/roboter.html', s: 'Programmiere mit Bausteinen, allein oder im Duell.', z: [['40 Aufgaben', 'vom ersten Schritt bis zum Profi'], ['2 Spieler', 'im Duell möglich'], ['1920', 'taucht das Wort Roboter auf']]},
   {id: 'meer', n: 'Meer', b: 'wal', hin: 'themen/meer.html', s: 'Tauch vom Riff bis in den tiefsten Graben.', z: [['10 935 m', 'tief ist der Marianengraben'], ['91 %', 'der Klimawärme schluckt das Meer'], ['71 %', 'der Erde sind Meer']]}
 ];

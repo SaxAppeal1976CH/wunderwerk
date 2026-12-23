@@ -1,5 +1,5 @@
 // Offline-Speicher: alle Dateien liegen nach dem ersten Start auf dem Gerät.
-const V = '5eddd81f5d93';
+const V = '250bdfad106f';
 const DATEIEN = [
 "./",
 "bilder/auto-klein.webp",
@@ -100,6 +100,7 @@ const DATEIEN = [
 "themen/planeten/sonne_2k.jpg",
 "themen/planeten/uranus_2k.jpg",
 "themen/planeten/venus_2k.jpg",
+"themen/regler.js",
 "themen/roboter-regeln.js",
 "themen/roboter-szene.js",
 "themen/roboter.css",
@@ -115,11 +116,23 @@ const DATEIEN = [
 "themen/stimme.js",
 "themen/wetter-bild.js",
 "themen/wetter-daten.js",
+"themen/wetter-globus.js",
 "themen/wetter-lehre.js",
 "themen/wetter-szenen.js",
 "themen/wetter.css",
 "themen/wetter.html",
 "themen/wetter.js",
+"themen/wetter/foehn.webp",
+"themen/wetter/front.webp",
+"themen/wetter/gewitter.webp",
+"themen/wetter/hagel.webp",
+"themen/wetter/hurrikan.webp",
+"themen/wetter/nebel.webp",
+"themen/wetter/regenbogen.webp",
+"themen/wetter/schnee.webp",
+"themen/wetter/tornado.webp",
+"themen/wetter/wasser.webp",
+"themen/wetter/wolken.webp",
 "themen/ziel.js",
 "vollbild.js"
 ];
