@@ -1,0 +1,105 @@
+/* Rätsel-Spiele im Zukunft-Look: Spielfeld als Leinwand, Bedienleiste unten (am Tisch zu zweit auch oben) */
+#brett{position:fixed;inset:0;z-index:5;width:100%;height:100%;touch-action:none;-webkit-user-select:none;user-select:none}
+.nhud{position:fixed;left:50%;bottom:clamp(8px,1.6vmin,18px);z-index:20;transform:translateX(-50%);display:none;align-items:center;gap:clamp(8px,1.6vmin,16px);
+  padding:clamp(6px,1vmin,10px) clamp(8px,1.4vmin,14px);border-radius:22px;background:linear-gradient(160deg,rgba(24,36,80,.78),rgba(8,12,32,.86));
+  border:1px solid rgba(110,210,255,.3);box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 24px rgba(62,160,255,.14);max-width:96vw}
+.nhud.an{display:flex}
+.nhud.oben{bottom:auto;top:clamp(8px,1.6vmin,18px);transform:translateX(-50%) rotate(180deg)}
+.nhud .hgr{display:flex;gap:clamp(6px,1.2vmin,12px)}
+.nhud .hwerte{display:flex;gap:clamp(6px,1.2vmin,12px)}
+.hwert{min-width:clamp(58px,8vmin,96px);padding:4px 10px;text-align:center}
+.hwert small{display:block;font:600 max(10px,1.3vmin)/1 "Barlow",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#7fa6d6;margin-bottom:5px}
+.hwert b{display:block;font:600 max(17px,2.6vmin)/1 "Barlow",sans-serif;font-variant-numeric:tabular-nums;color:#eaf6ff;white-space:nowrap}
+.nhud .nknopf.an{background:linear-gradient(160deg,rgba(62,230,255,.4),rgba(150,90,255,.35));color:#fff}
+.nbanner{position:fixed;left:50%;top:50%;z-index:30;transform:translate(-50%,-50%) scale(.8);font:800 clamp(34px,8vmin,90px)/1 "Barlow",sans-serif;letter-spacing:.05em;white-space:nowrap;
+  pointer-events:none;color:#fff;text-shadow:0 0 18px #3ee6ff,0 0 44px #b86bff;opacity:0;transition:opacity .25s,transform .4s cubic-bezier(.2,1.4,.4,1)}
+.nbanner.an{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.ffziel{position:fixed;left:50%;top:50%;z-index:29;transform:translate(-50%,-50%) scale(.92);opacity:0;transition:opacity .35s,transform .35s;pointer-events:none;
+  max-width:min(92vw,620px);padding:clamp(14px,2.4vmin,26px) clamp(18px,3.4vmin,38px);border-radius:22px;text-align:center;color:#eaf6ff;
+  background:linear-gradient(160deg,rgba(24,36,80,.94),rgba(8,12,32,.96));border:1px solid rgba(110,210,255,.55);box-shadow:0 0 34px rgba(62,230,255,.3),0 18px 50px rgba(0,0,0,.6)}
+.ffziel.an{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto}
+.ffziel small{display:block;font:600 max(11px,1.4vmin)/1 "Barlow",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#7fa6d6;margin-bottom:8px}
+.ffziel b{display:block;font:700 clamp(20px,3.6vmin,36px)/1.2 "Barlow",sans-serif;color:#fff;text-shadow:0 0 14px rgba(62,230,255,.6);margin-bottom:8px}
+.ffziel span{display:block;font:400 clamp(14px,2vmin,19px)/1.45 "Barlow",sans-serif;color:#cfe4ff}
+.ffziel em{font-style:normal;font-weight:700;color:#ffd25f}
+@media (max-width:640px){.nhud{gap:6px;padding:6px 8px}.hwert{min-width:0;padding:2px 4px}.nhud .nknopf{width:42px;height:42px;border-radius:12px}}
+
+/* Spielerfelder (allein oder Duell): Spielfeld + Kopfzeile zum Spieler hin */
+#spiel{position:fixed;inset:0;z-index:5;-webkit-user-select:none;user-select:none}
+.pfeld{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(6px,1.2vmin,14px);opacity:0;transition:opacity .4s}
+.pfeld.an{opacity:1}
+.pfeld canvas{display:block;touch-action:none}
+.pfeld .nbanner{position:absolute}
+.pkopf{display:flex;align-items:center;gap:clamp(6px,1.2vmin,14px);padding:5px 8px 5px 16px;border-radius:20px;background:linear-gradient(160deg,rgba(24,36,80,.78),rgba(8,12,32,.86));
+  border:1px solid rgba(110,210,255,.3);box-shadow:0 8px 24px rgba(0,0,0,.45);max-width:100%}
+.pname{display:flex;align-items:center;gap:8px;min-width:0;margin-right:4px}
+.pname i{width:14px;height:14px;border-radius:50%;background:var(--f);box-shadow:0 0 10px var(--f);flex:none}
+.pname b{font:600 max(15px,2vmin)/1.1 "Barlow",sans-serif;color:#e6f2ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:22vw}
+.pfeld.sieg .pkopf{border-color:#ffd25f;box-shadow:0 0 30px rgba(255,210,95,.45)}
+.pfeld.cpu .pkopf .nknopf{display:none}
+@media (max-width:640px){.pkopf{gap:4px;padding:4px 6px 4px 10px}.pname b{max-width:28vw}}
+
+/* Farbleiste (Farbflut u. a.): runde Farbknöpfe + Kopfzeile, unten bzw. oben beim Spieler */
+#spiel > #brett{position:absolute;touch-action:none}
+.fbar{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(6px,1vmin,12px);padding:clamp(6px,1.2vmin,14px) 8px;box-sizing:border-box;transition:opacity .3s}
+.fbar.reihe{flex-direction:row;gap:clamp(14px,2.4vmin,30px)}
+.fbar.reihe .pkopf{order:-1}
+.pads{display:flex;gap:clamp(7px,1.3vmin,16px);transition:opacity .3s}
+.pad{width:clamp(44px,7vmin,80px);height:clamp(44px,7vmin,80px);border-radius:50%;border:2px solid rgba(255,255,255,.35);padding:0;cursor:pointer;display:grid;place-items:center;
+  background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.6),transparent 42%),var(--f);box-shadow:inset 0 -6px 12px rgba(0,0,0,.35),0 0 18px var(--f);transition:transform .15s,opacity .2s}
+.pad svg{width:42%;height:42%;fill:rgba(10,14,40,.5)}
+.pad:active{transform:scale(.9)}
+.pad:disabled{opacity:.16;box-shadow:none;cursor:default}
+.pad.tipp{animation:padtipp .45s ease-in-out 6 alternate}
+@keyframes padtipp{to{transform:scale(1.18);box-shadow:inset 0 -6px 12px rgba(0,0,0,.35),0 0 40px #fff}}
+.fbar.ruht .pads{opacity:.3;pointer-events:none}
+.fbar.dran .pkopf{border-color:#3ee6ff;box-shadow:0 0 30px rgba(62,230,255,.45)}
+.fbar.cpu .pads{pointer-events:none}
+.fbar.cpu .pkopf .nknopf{display:none}
+.pkopf .nknopf.an{background:linear-gradient(160deg,rgba(255,95,122,.55),rgba(150,90,255,.4));border-color:#ff8aa0;color:#fff;box-shadow:0 0 18px rgba(255,95,122,.5)}
+@media (max-width:640px){.pads{gap:6px}.pad{width:46px;height:46px}}
+
+/* Planeten-Duell: Feuer-Knopf in der Farbe des Spielers */
+.planbar{pointer-events:none;z-index:6}
+.planbar>*{pointer-events:auto}
+.planbar .pkopf{order:0!important}
+.planbar.ruht .pkopf{opacity:.75}
+.pfeuer{height:clamp(48px,6.4vmin,72px);padding:0 clamp(22px,3.6vmin,44px);border-radius:99px;border:2px solid rgba(255,255,255,.6);background:linear-gradient(180deg,rgba(255,255,255,.5),transparent 55%),var(--f);color:#0a0e28;
+  font:700 clamp(17px,2.3vmin,26px)/1 "Barlow",sans-serif;letter-spacing:.06em;box-shadow:0 0 26px var(--f),0 8px 20px rgba(0,0,0,.45);transition:opacity .2s,transform .12s;touch-action:manipulation}
+.pfeuer:active{transform:scale(.94)}
+.pfeuer:disabled{opacity:.28;box-shadow:none}
+@media (max-width:640px){.planbar.reihe{gap:8px}.pfeuer{height:46px;padding:0 16px;font-size:15px}.planbar .hwert small{font-size:9px}.planbar .pname b{max-width:20vw}}
+
+/* Ziffernfeld (Sudoku u. a.): Brett + Zifferntasten nebeneinander oder untereinander */
+.sinnen{display:flex;align-items:center;justify-content:center;gap:clamp(10px,2.2vmin,30px)}
+.sinnen.hoch{flex-direction:column}
+.ziffern{display:grid;grid-template-columns:repeat(3,var(--z));gap:calc(var(--z) * .14)}
+.sinnen.hoch .ziffern{grid-template-columns:repeat(6,var(--z))}
+.zf{width:var(--z);height:var(--z);border-radius:calc(var(--z) * .24);border:1.5px solid rgba(126,232,255,.4);background:rgba(16,28,70,.78);color:#eaf6ff;
+  font:600 calc(var(--z) * .52)/1 "Barlow",sans-serif;display:grid;place-items:center;padding:0;cursor:pointer;transition:transform .12s,opacity .2s;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.zf:active{transform:scale(.92)}
+.zf.voll{opacity:.22}
+.zf svg{width:46%;height:46%;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.zf.an{background:linear-gradient(160deg,rgba(62,230,255,.5),rgba(150,90,255,.42));color:#fff;border-color:#7ee8ff;box-shadow:0 0 20px rgba(62,230,255,.45)}
+.pfeld.cpu .ziffern{opacity:.35;pointer-events:none}
+
+/* Farbfolge */
+.fring{position:relative;flex:none}
+.fpad{position:absolute;border-radius:50%;padding:0;border:2px solid rgba(255,255,255,.16);background:var(--f);background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--f) 52%,#0a1030),color-mix(in srgb,var(--f) 20%,#060a1e));box-shadow:inset 0 0 0 3px rgba(5,8,24,.55);display:grid;place-items:center;cursor:pointer;touch-action:manipulation;transition:transform .12s,filter .12s,box-shadow .12s,background .12s;-webkit-tap-highlight-color:transparent}
+.fpad svg{width:40%;height:40%;fill:rgba(255,255,255,.26)}
+.fpad.an{background:radial-gradient(circle at 35% 30%,#fff,var(--f) 45%,color-mix(in srgb,var(--f) 70%,#000));transform:scale(1.07);box-shadow:0 0 calc(var(--d) * .35) var(--f),0 0 calc(var(--d) * .1) #fff}
+.fpad.an svg{fill:rgba(255,255,255,.7)}
+.fpad.falsch{background:#ff3355;box-shadow:0 0 calc(var(--d) * .4) #ff3355}
+.fmitte{position:absolute;border-radius:50%;display:grid;place-content:center;text-align:center;background:rgba(8,12,34,.86);border:1.5px solid rgba(110,210,255,.35);color:#eaf6ff;font-family:Barlow,sans-serif;transition:border-color .2s,box-shadow .2s}
+.fmitte b{display:block;font:700 calc(var(--m) * .34)/1.05 Barlow,sans-serif}
+.fmitte small{display:block;font-size:calc(var(--m) * .1);opacity:.78;letter-spacing:.08em;text-transform:uppercase}
+.fmitte.du{border-color:#3ee6ff;box-shadow:0 0 calc(var(--m) * .2) rgba(62,230,255,.45)}
+.fmitte.ok{border-color:#5fff9e;box-shadow:0 0 calc(var(--m) * .2) rgba(95,255,158,.45)}
+.fmitte.raus{border-color:#ff3355;box-shadow:0 0 calc(var(--m) * .2) rgba(255,51,85,.4)}
+.pfeld.raus .fpad{filter:grayscale(.7) brightness(.6)}
+/* Meldung für beide Tischenden: zweimal, je zu einem Spieler gerichtet */
+.dop{display:block}
+.dop.o{transform:rotate(180deg);margin-bottom:.45em}
+.dop.u{margin-top:.45em}
+.nbanner{text-align:center}
+.nbanner .dop.o{margin-bottom:.5em}

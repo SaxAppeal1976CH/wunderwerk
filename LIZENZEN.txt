@@ -1,0 +1,14 @@
+Wunderwerk
+==========
+
+Körper (3D-Modell, auch die Figur der Startseite): BodyParts3D, © The Database Center for Life Science,
+Lizenz Creative Commons BY 4.0 International; für die App verkleinert, eingefärbt und aufgeschnitten.
+
+Planetenbilder: Solar System Scope (https://www.solarsystemscope.com/textures/),
+Lizenz Creative Commons BY 4.0, auf Grundlage von NASA-Daten; für die App verkleinert und eingefärbt.
+
+Bahnen und Mondknoten: NASA/JPL Horizons.
+Ortslisten: swisstopo (amtliches Ortschaftenverzeichnis) und GeoNames (Creative Commons BY 4.0); gekürzt.
+
+Schriften: Barlow, Cinzel und Jost über Google Fonts (SIL Open Font License).
+Alles Übrige: eigene Arbeit.

@@ -1,0 +1,21 @@
+// Themen im Ring. hin = fertig und offen, ohne hin = kommt noch. z = drei Zahlen neben dem Hologramm.
+window.THEMEN = [
+  {id: 'koerper', n: 'Körper', b: 'herz', hin: 'themen/koerper.html', s: 'Schau hinein: Organe, Muskeln, Knochen und Nerven.', z: [['86 Milliarden', 'Nervenzellen im Gehirn'], ['100 000', 'Herzschläge am Tag'], ['206', 'Knochen']]},
+  {id: 'sonnensystem', n: 'Sonnensystem', b: 'planet', hin: 'themen/sonnensystem.html', s: 'Planeten, Mond und Milchstrasse. Und der Himmel an deinem Geburtstag.', z: [['8 Minuten', 'braucht das Licht von der Sonne zu uns'], ['150 Mio. km', 'sind es bis zur Sonne'], ['8', 'Planeten']]},
+  {id: 'motoren', n: 'Motoren', b: 'motor', hin: 'themen/motoren.html', s: 'Benzin, Wankel und Elektro. Zerlege sie und lass sie laufen.', z: [['2000 °C', 'heiss wird es im Zylinder'], ['50-mal', 'zündet ein Zylinder pro Sekunde'], ['96 %', 'Wirkungsgrad schafft ein E-Motor']]},
+  {id: 'raumfahrt', n: 'Raumfahrt', b: 'rakete', s: 'Raketen, Raumstation, Mond und Mars.', z: [['28 000 km/h', 'schnell ist die Raumstation'], ['124 m', 'hoch ist die grösste Rakete'], ['1969', 'erste Menschen auf dem Mond']]},
+  {id: 'fliegen', n: 'Fliegen', b: 'jet', s: 'Flugzeug, Helikopter, Drohne und Cockpit.', z: [['900 km/h', 'schnell fliegt ein Verkehrsflugzeug'], ['11 km', 'hoch über dem Boden'], ['1903', 'erster Motorflug']]},
+  {id: 'rennauto', n: 'Rennauto', b: 'auto', s: 'Grip, Flügel, Bremsen und Kurven.', z: [['350 km/h', 'Spitze in der Formel 1'], ['2 Sekunden', 'dauert ein schneller Reifenwechsel'], ['5 g', 'drücken beim Bremsen']]},
+  {id: 'strom', n: 'Strom', b: 'wind', s: 'Vom Blitz bis zur Steckdose.', z: [['230 Volt', 'an der Steckdose'], ['50-mal', 'pro Sekunde schwingt der Strom'], ['1800', 'erste Batterie']]},
+  {id: 'computer', n: 'Computer', b: 'chip', s: 'Chips, Programme und das Internet.', z: [['0 und 1', 'mehr kennt ein Computer nicht'], ['Milliarden', 'Schalter auf einem Chip'], ['1941', 'der Rechner Z3']]},
+  {id: 'mikrowelt', n: 'Mikrowelt', b: 'virus', s: 'Zellen, Viren und Atome.', z: [['0,0001 mm', 'gross ist ein Grippevirus'], ['500 000', 'Atome passen in eine Haarbreite'], ['0,07 mm', 'dick ist ein Haar']]},
+  {id: 'licht', n: 'Licht & Farben', b: 'prisma', s: 'Regenbogen, Linsen und Spiegel.', z: [['300 000 km/s', 'schnell ist das Licht'], ['1,3 Sekunden', 'braucht es vom Mond zu uns'], ['3 Farben', 'mischt unser Auge']]},
+  {id: 'musik', n: 'Musik & Klang', b: 'kopfhoerer', s: 'Wellen, Töne und Instrumente.', z: [['343 m/s', 'schnell ist der Schall'], ['440 Hz', 'hat der Kammerton A'], ['1877', 'erste Tonaufnahme zum Abspielen']]},
+  {id: 'erfindungen', n: 'Erfindungen', b: 'birne', s: 'Vom Rad bis zum Roboter.', z: [['1450', 'Buchdruck mit einzelnen Lettern'], ['1876', 'Patent für das Telefon'], ['1879', 'Edisons Glühbirne']]},
+  {id: 'urzeit', n: 'Urzeit', b: 'dino', s: 'Dinosaurier und das Leben davor.', z: [['66 Millionen', 'Jahre seit dem Ende der Dinosaurier'], ['230 Millionen', 'Jahre seit den ersten Dinosauriern'], ['300 000', 'Jahre gibt es uns']]},
+  {id: 'tierwelt', n: 'Tierwelt', b: 'pinguin', s: 'Die Schnellsten, Grössten und Klügsten.', z: [['100 km/h', 'rennt ein Gepard'], ['6 m', 'hoch wird eine Giraffe'], ['1,2 m', 'gross ist ein Kaiserpinguin']]},
+  {id: 'erdinneres', n: 'Erdinneres', b: 'erde', s: 'Vulkane, Beben und wandernde Kontinente.', z: [['6371 km', 'bis zum Mittelpunkt der Erde'], ['5200 °C', 'heiss ist der Erdkern'], ['12 km', 'tief ist das tiefste Bohrloch']]},
+  {id: 'wetter', n: 'Erde & Wetter', b: 'wetter', s: 'Wolken, Blitze, Stürme und Klima.', z: [['30 000 °C', 'heiss wird ein Blitz'], ['56,7 °C', 'höchste gemessene Temperatur'], ['−89,2 °C', 'tiefste Temperatur']]},
+  {id: 'roboter', n: 'Roboter', b: 'roboter', hin: 'themen/roboter.html', s: 'Programmiere mit Bausteinen, allein oder im Duell.', z: [['40 Aufgaben', 'vom ersten Schritt bis zum Profi'], ['2 Spieler', 'im Duell möglich'], ['1920', 'taucht das Wort Roboter auf']]},
+  {id: 'meer', n: 'Meer', b: 'wal', hin: 'themen/meer.html', s: 'Tauch vom Riff bis in den tiefsten Graben.', z: [['10 935 m', 'tief ist der Marianengraben'], ['91 %', 'der Klimawärme schluckt das Meer'], ['71 %', 'der Erde sind Meer']]}
+];
