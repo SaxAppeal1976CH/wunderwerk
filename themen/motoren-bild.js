@@ -82,7 +82,7 @@ const V3 = '#version 300 es\nprecision highp float;precision highp int;\n';
 const TEIL_V = V3 + `layout(location=0) in vec3 aP; layout(location=1) in vec3 aN; layout(location=2) in vec2 aT; uniform mat4 uVP,uM,uSM; out vec3 vW,vN,vL,vNL; out vec2 vT; out vec4 vS;
 void main(){ vec4 w=uM*vec4(aP,1.); vW=w.xyz; mat3 m=mat3(uM); vec3 k=vec3(dot(m[0],m[0]),dot(m[1],m[1]),dot(m[2],m[2])); vN=m*(aN/k); vL=aP; vNL=aN; vT=aT; vS=uSM*vec4(w.xyz+normalize(vN)*1.4,1.); gl_Position=uVP*w; }`;
 const TEIL_F = V3 + `precision highp sampler2DShadow; in vec3 vW,vN,vL,vNL; in vec2 vT; in vec4 vS; out vec4 o;
-uniform vec3 uAuge,uF,uGlut,uLicht,uLP,uLF; uniform vec2 uDr; uniform vec3 uMi; uniform float uBl,uMe,uRa,uAl,uFade,uSch,uWahl,uZeit,uLauf,uTief; uniform int uMus; uniform mat4 uM3; uniform sampler2DShadow uS;
+uniform vec3 uAuge,uF,uGlut,uLicht,uLP,uLF; uniform vec2 uDr; uniform vec3 uMi; uniform float uBl,uMe,uRa,uAl,uFade,uSch,uWahl,uZeit,uLauf,uTief,uSeite; uniform int uMus; uniform mat4 uM3; uniform sampler2DShadow uS; uniform sampler2D uK;
 float h31(vec3 p){ p=fract(p*vec3(.1031,.1030,.0973)); p+=dot(p,p.yxz+33.33); return fract((p.x+p.y)*p.z); }
 float rau(vec3 p){ vec3 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(mix(h31(i),h31(i+vec3(1,0,0)),f.x),mix(h31(i+vec3(0,1,0)),h31(i+vec3(1,1,0)),f.x),f.y),mix(mix(h31(i+vec3(0,0,1)),h31(i+vec3(1,0,1)),f.x),mix(h31(i+vec3(0,1,1)),h31(i+vec3(1,1,1)),f.x),f.y),f.z); }
 // Fotostudio: dunkler Raum, grosses Licht oben, zwei Leuchtstreifen an den Seiten
@@ -94,8 +94,9 @@ vec3 studio(vec3 d,float r){ d=vec3(d.x*uDr.x-d.z*uDr.y,d.y,d.z*uDr.x+d.x*uDr.y)
 float schatten(){ vec3 p=vS.xyz*.5+.5; if(any(greaterThan(abs(p-.5),vec3(.499)))) return 1.; float s=0.; for(int i=0;i<9;i++) s+=texture(uS,vec3(p.xy+vec2(float(i%3)-1.,float(i/3)-1.)*.00085,p.z-.0016)); return s/9.; }
 void main(){
  if(uFade<1.){ vec2 q=floor(mod(gl_FragCoord.xy,4.)); float b=mod(q.x*2.+q.y*3.+floor(q.x*.5+q.y)*5.,16.)/16.+.03; if(b>uFade) discard; }
+ if(uSeite!=0.&&dot(vN,uAuge-vW)*uSeite<0.) discard;
  vec3 n=normalize(vN),v=normalize(uAuge-vW); if(uMus==9){ float r=length(vW.xz)/900.; float s=schatten(); vec3 c=mix(vec3(.020,.022,.036),vec3(.0048,.0056,.0135),smoothstep(0.,.62,r))*(.38+.62*s); c+=uGlut*exp(-r*r*(uLauf>1.?9.:34.))*s; if(uLauf>1.){ vec2 q=abs(fract(vW.xz/uLauf)-.5)*uLauf,w=fwidth(vW.xz)*.8; float g=max(smoothstep(.55+w.x,.55,uLauf*.5-q.x),smoothstep(.55+w.y,.55,uLauf*.5-q.y)); c+=uGlut*2.6*g*exp(-r*r*5.)*(.35+.65*s); } o=vec4(pow(c,vec3(1./2.2)),smoothstep(.95,.35,r)); return; }
- vec3 F=uF; float me=uMe,ra=uRa; bool schnitt=uSch>.5&&vL.z>-.06&&vNL.z>.97;
+ vec3 F=uF,gz=uGlut; float me=uMe,ra=uRa; bool schnitt=uSch>.5&&vL.z>-.06&&vNL.z>.97;
  if(schnitt){ float w=rau(vL*vec3(.10,1.7,1.)); F=uSch>1.5?mix(vec3(.225,.215,.200),vec3(.180,.172,.160),w):mix(vec3(.335,.026,.022),vec3(.285,.020,.018),w); me=0.; ra=.34; }
  else if(uMus==1){ float w=rau(vec3(vT.y*3.2,vT.x*.05,1.))-.5; ra+=w*.12; n=normalize(n+w*.035); }
  else if(uMus==2){ vec3 q=vL*.42; float a=rau(q),e=.35; vec3 g=vec3(rau(q+vec3(e,0,0))-a,rau(q+vec3(0,e,0))-a,rau(q+vec3(0,0,e))-a); n=normalize(n-g*.105); F*=.95+.10*rau(vL*.06); }
@@ -104,16 +105,21 @@ void main(){
  else if(uMus==5){ vec2 q=abs(vL.xy); float k=abs(vNL.z)>.7?max(q.x-8.,q.y-uLauf):vT.y, w=fract(k/2.05)-.5; F*=(1.-.66*smoothstep(.30,.5,abs(w)))*(.9+.2*h31(vec3(floor(k/2.05),2.,3.))); if(abs(vNL.z)<.7){ vec3 t=normalize(mat3(uM3)*vec3(0,0,1)); n=normalize(n+t*w*1.1); } }
  else if(uMus==6){ vec3 q=uLauf<.5?vL:(uLauf<1.5?vL.yxz:vL.zyx); float g=rau(vec3(q.x*.005,q.y*.040,q.z*.040)),j=fract((q.y*.8+q.z*.6)*.040+g*2.4),w=smoothstep(.0,.8,j)*smoothstep(1.,.84,j),f=rau(vec3(q.x*.030,q.y*1.1,q.z*1.1)); F*=mix(vec3(1.14,1.10,1.05),vec3(.60,.52,.45),w*.8)*(.78+.40*f); ra+=.14*(f-.5); n=normalize(n+(f-.5)*.09); }
  else if(uMus==7){ vec3 a=abs(vNL); vec2 q=a.y>.6?vL.xz:a.x>a.z?vL.zy:vL.xy; float r=floor(q.y/20.); vec2 b=vec2(q.x/42.+.5*mod(r,2.),q.y/20.),c=abs(fract(b)-.5); float fu=max(smoothstep(.455,.49,c.x),smoothstep(.41,.48,c.y)); F*=mix(.70+.55*h31(vec3(floor(b),3.)),.42,fu)*(.78+.44*rau(vL*.22)); n=normalize(n+(rau(vL*.45)-.5)*.40); }
- else if(uMus==8){ vec3 q=vW*.045; float t=uZeit*(.6+uLauf),e=.5,a=rau(q+vec3(-t,t*.6,t*.3)),b=rau(q*2.3+vec3(t,t,-t)); n=normalize(n+vec3(rau(q+vec3(e-t,t*.6,t*.3))-a,0.,rau(q+vec3(-t,t*.6,e+t*.3))-a)*.9+(b-.5)*.10); F*=.86+.30*b; }
+ else if(uMus==8){ vec3 q=vW*.045; float t=uZeit*(.6+uLauf),e=.5,a=rau(q+vec3(-t,t*.6,t*.3)),b=rau(q*2.3+vec3(t,t,-t)); n=normalize(n+vec3(rau(q+vec3(e-t,t*.6,t*.3))-a,0.,rau(q+vec3(-t,t*.6,e+t*.3))-a)*.55+(b-.5)*.10); F*=.86+.30*b; }
  else if(uMus==10){ vec2 q=vT/uTief; float z=floor(q.y/4.6),y=fract(q.y/4.6),w=floor(q.x/1.25),b=h31(vec3(w,z,1.)),wo=step(.17,h31(vec3(floor(q.x/1.25/5.3+z*.37),w-floor(w/6.)*6.,z+9.)))*step(.13,b); float m=smoothstep(.20,.28,y)*smoothstep(.80,.70,y)*wo*(.35+.65*step(.32,fract(q.x/1.25)))*step(.24+.5*step(.72,b)*step(.5,y),.9); F=mix(F,vec3(.028,.026,.030),m*uLauf); }
+ // Erdinneres: 12 Weltkarte, 13 Gesteinsschichten, 14 glühend und fliessend, 15 Granit
+ else if(uMus==12){ vec3 q=normalize(vL); F=pow(textureLod(uK,vec2(.7778-atan(q.z,q.x)/6.28318531,.5-asin(clamp(q.y,-1.,1.))/3.14159265),0.).rgb,vec3(2.2))*1.25+.004; ra=mix(.30,.75,smoothstep(.02,.08,F.r)); }
+ else if(uMus==13){ float y=vL.y*.105+rau(vL*vec3(.011,.016,.011))*2.1,b=floor(y),q=y-b; F*=(.66+.62*h31(vec3(b,1.,2.)))*(1.-.42*smoothstep(.10,.0,q))*(.86+.28*rau(vL*vec3(.22,.95,.22))); n=normalize(n+(rau(vL*vec3(.3,.8,.3))-.5)*.22); }
+ else if(uMus==14){ vec3 q=vL*uTief; float t=uZeit*uLauf,w=rau(q*.9+vec3(t*.21,-t*.55,3.)),a=rau(q*1.9+vec3(w*2.3,-t+w*1.4,t*.17)),r=1.-abs(2.*rau(q*3.1+vec3(a*1.7,-t*1.3,w*2.))-1.); gz*=.42+1.15*a*a+.30*w*r; F*=.6+.6*a; }
+ else if(uMus==15){ float a=rau(vL*.50),b=rau(vL*1.15+7.),d=rau(vL*.82+31.); F*=.74+.50*a; F=mix(F,F*.30,smoothstep(.66,.76,b)); F=mix(F,vec3(.60,.47,.42),.42*smoothstep(.64,.76,d)); n=normalize(n+(rau(vL*.9)-.5)*.24); }
  float gl=0.; if(uMus==11) gl=1.;
- if(dot(n,v)<0.) n=-n; float nv=max(dot(n,v),.02); vec3 f0=mix(vec3(.045),F,me),r=normalize(reflect(-v,n)+(vW-uMi)*.0040/(1.+length(vW-uMi)/110.)); float an=1.; if(me>.5&&!schnitt&&abs(vNL.z)>.97&&uMus!=3){ vec3 q=mat3(uM3)*vec3(vL.xy,0.); float l=length(q); q/=l+.001; float w=abs(dot(q,normalize(vec3(uLicht.x,uLicht.y,uLicht.z)))); an=mix(.8,.34+1.25*w*w*w,smoothstep(3.,14.,l)); an*=.94+.12*rau(vec3(l*2.6,1.,2.)); }
+ if(uMus==8){ float k=dot(n,v); if(k<.25) n=normalize(n+v*(.25-k)); } if(dot(vN,v)<0.) n=-n; { float q=dot(n,v); if(q<.01) n=normalize(n+v*(.01-q)); } float nv=max(dot(n,v),.02); vec3 f0=mix(vec3(.045),F,me),r=normalize(reflect(-v,n)+(vW-uMi)*.0040/(1.+length(vW-uMi)/110.)); float an=1.; if(me>.5&&!schnitt&&abs(vNL.z)>.97&&uMus!=3){ vec3 q=mat3(uM3)*vec3(vL.xy,0.); float l=length(q); q/=l+.001; float w=abs(dot(q,normalize(vec3(uLicht.x,uLicht.y,uLicht.z)))); an=mix(.8,.34+1.25*w*w*w,smoothstep(3.,14.,l)); an*=.94+.12*rau(vec3(l*2.6,1.,2.)); }
  float s=schatten(),nl=max(dot(n,uLicht),0.),tief=uMus==10?1.:mix(1.,.62,uTief*smoothstep(-4.,-85.,vL.z)); vec3 h=normalize(uLicht+v); float nh=max(dot(n,h),0.),a2=max(ra*ra,.02); a2*=a2; float dd=nh*nh*(a2-1.)+1.,D=a2/(3.1416*dd*dd);
  vec3 fr=f0+(max(vec3(1.-ra),f0)-f0)*pow(1.-nv,5.); float hof=mix(.55,1.,clamp(.5+.5*n.y+.25*n.z,0.,1.));
  vec3 c=F*(1.-me)*(mix(vec3(.085,.088,.115),vec3(.27,.28,.33),.5+.5*n.y)*hof*(.55+.45*s)*tief+vec3(1.55,1.48,1.36)*nl*s*tief);
  c+=studio(r,ra)*fr*tief*(.42+.58*s)*an; c+=fr*min(D,12.)*.16*nl*s*vec3(1.5,1.42,1.3)*tief;
  vec3 zl=uLP-vW; float ld=dot(zl,zl); c+=uBl*uLF*(F*.9+.04)*(.22+max(dot(n,normalize(zl)),0.))/(1.+ld*.0017);
- c+=uGlut; if(uWahl>.5){ c=c*1.30+vec3(1.,.70,.26)*(.035+.80*pow(1.-nv,2.4)); } else if(uWahl<0.) c=mix(c,mix(vec3(dot(c,vec3(.3,.59,.11))),c,.45)*.26,-uWahl);
+ c+=gz; if(uWahl>.5){ c=c*1.30+vec3(1.,.70,.26)*(.035+.80*pow(1.-nv,2.4)); } else if(uWahl<0.) c=mix(c,mix(vec3(dot(c,vec3(.3,.59,.11))),c,.45)*.26,-uWahl);
  c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14); float al=uAl; if(gl>.5) al=clamp(uAl+.72*pow(1.-nv,2.4)+.55*smoothstep(.55,1.2,max(c.r,max(c.g,c.b))),0.,.96); if(uMus==8) al=clamp(uAl+.32*pow(1.-nv,2.6),0.,1.); o=vec4(pow(clamp(c,0.,1.),vec3(1./2.2)),al); }`;
 const SCHATTEN_V = V3 + `layout(location=0) in vec3 aP; uniform mat4 uSM,uM; void main(){ gl_Position=uSM*uM*vec4(aP,1.); }`, LEER_F = V3 + 'uniform vec4 uId; out vec4 o; void main(){ float z=gl_FragCoord.z*255.; o=vec4(uId.r,floor(z)/255.,fract(z),1.); }';
 const NUMMER_V = V3 + `layout(location=0) in vec3 aP; uniform mat4 uVP,uM; void main(){ gl_Position=uVP*uM*vec4(aP,1.); }`;
@@ -140,11 +146,14 @@ window.MotorBild = function (cv) {
   const nf = gl.createFramebuffer(), nt = gl.createTexture(), nd = gl.createRenderbuffer(); let ng = [0, 0];
   const boden = netz([[-1500, -1500], [1500, -1500], [1500, 1500], [-1500, -1500], [1500, 1500], [-1500, 1500]].flatMap(([x, z]) => [x, 0, z, 0, 1, 0, 0, 0]));
 
+  // Weltkarte für die Erdkugel (Muster 12), wird erst auf Wunsch geladen
+  const kt = gl.createTexture(); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, kt); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([24, 62, 110, 255])); for (const [k, w] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.REPEAT], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, w); gl.activeTexture(gl.TEXTURE0);
+  function karte(url) { return new Promise(r => { const b = new Image(); b.onload = () => { gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, kt); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, b); gl.activeTexture(gl.TEXTURE0); r(true); }; b.onerror = () => r(false); b.src = url; }); }
   const S = {W: 1, H: 1, dpr: 1, vp: M.ein(), auge: [0, 0, 1000], tan: .2};
   function groesse() { S.dpr = Math.min(2, window.devicePixelRatio || 1); S.W = innerWidth; S.H = innerHeight; const w = Math.round(S.W * S.dpr), h = Math.round(S.H * S.dpr); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } }
   // Kamera schaut auf «ziel»; ox/oy verschieben die Bildmitte (-1 … 1)
-  function kamera(ziel, gier, nick, dist, fov, ox = 0, oy = 0, asp = S.W / S.H) {
-    const f = [-sin(gier) * cos(nick), -sin(nick), -cos(gier) * cos(nick)], a = ziel.map((x, i) => x - f[i] * dist), r = eins(kreuz(f, [0, 1, 0])), u = kreuz(r, f), t = Math.tan(fov / 2), n = Math.max(20, dist - 760), w = dist + 2800;
+  function kamera(ziel, gier, nick, dist, fov, ox = 0, oy = 0, asp = S.W / S.H, nah = 0, fern = 0) {
+    const f = [-sin(gier) * cos(nick), -sin(nick), -cos(gier) * cos(nick)], a = ziel.map((x, i) => x - f[i] * dist), r = eins(kreuz(f, [0, 1, 0])), u = kreuz(r, f), t = Math.tan(fov / 2), n = nah || Math.max(20, dist - 760), w = fern || dist + 2800;
     const pr = [1 / (t * asp), 0, 0, 0, 0, 1 / t, 0, 0, -ox, -oy, -(w + n) / (w - n), -1, 0, 0, -2 * w * n / (w - n), 0], d = (p, q) => p[0] * q[0] + p[1] * q[1] + p[2] * q[2];
     S.vp = M.mal(pr, [r[0], u[0], -f[0], 0, r[1], u[1], -f[1], 0, r[2], u[2], -f[2], 0, -d(r, a), -d(u, a), d(f, a), 1]); S.auge = a; S.nf = [n, w]; S.tan = t; S.r = r; S.u = u; S.f = f; const g = gier + .3, c = cos(g), s = sin(g); LICHT = [L0[0] * c + L0[2] * s, L0[1], L0[2] * c - L0[0] * s]; DR = [c, s];
   }
@@ -159,8 +168,8 @@ window.MotorBild = function (cv) {
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, o.w || cv.width, o.h || cv.height); gl.clearColor(.03, .035, .06, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.disable(gl.DEPTH_TEST); gl.bindVertexArray(leer); P.grund.set({uZ: [o.ox || 0, (o.oy || 0)], uAsp: (o.w || cv.width) / (o.h || cv.height), uTon: sz.ton || [0, 0, 0]}); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.enable(gl.DEPTH_TEST);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, st); const bl = sz.blitz || {p: [0, 0, 0], f: [0, 0, 0]};
-    P.teil.set({uVP: S.vp, uSM: sm, uS: 0, uAuge: S.auge, uLicht: LICHT, uDr: DR, uMi: sz.mitte, uZeit: sz.zeit || 0, uLP: bl.p, uLF: bl.f});
-    const male = t => { const s = t.stoff; gl.bindVertexArray(t.m.v); P.teil.set({uM: t.M, uM3: t.M, uF: t.farbe || s.f, uMe: s.me, uRa: s.ra, uMus: s.mus || 0, uGlut: t.glut || [0, 0, 0], uAl: t.al == null ? 1 : t.al, uFade: t.fade == null ? 1 : t.fade, uSch: +t.schnitt || 0, uWahl: t.wahl || 0, uLauf: t.lauf || 0, uBl: t.hell || 0, uTief: t.tief || 0}); gl.drawArrays(gl.TRIANGLES, 0, t.m.n); };
+    P.teil.set({uVP: S.vp, uSM: sm, uS: 0, uK: 1, uAuge: S.auge, uLicht: LICHT, uDr: DR, uMi: sz.mitte, uZeit: sz.zeit || 0, uLP: bl.p, uLF: bl.f});
+    const male = t => { const s = t.stoff; gl.bindVertexArray(t.m.v); P.teil.set({uM: t.M, uM3: t.M, uF: t.farbe || s.f, uMe: s.me, uRa: s.ra, uMus: s.mus || 0, uGlut: t.glut || [0, 0, 0], uAl: t.al == null ? 1 : t.al, uFade: t.fade == null ? 1 : t.fade, uSch: +t.schnitt || 0, uWahl: t.wahl || 0, uLauf: t.lauf || 0, uBl: t.hell || 0, uTief: t.tief || 0, uSeite: 0}); if (t.glas && (s.mus === 11 || s.mus === 8)) { for (const q of [-1, 1]) { P.teil.set({uSeite: q}); gl.drawArrays(gl.TRIANGLES, 0, t.m.n); } P.teil.set({uSeite: 0}); return; } gl.drawArrays(gl.TRIANGLES, 0, t.m.n); };
     for (const t of T) if (!t.glas) male(t);
     gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE); gl.depthMask(false);
     if (!o.ohneBoden) { gl.bindVertexArray(boden.v); P.teil.set({uM: M.ort(0, sz.boden, 0), uMus: 9, uFade: 1, uAl: 1, uGlut: sz.bodenGlut || [.05, .035, .018], uLauf: sz.raster || 0}); gl.drawArrays(gl.TRIANGLES, 0, boden.n); }
@@ -184,7 +193,7 @@ window.MotorBild = function (cv) {
   }
   // kleines Bild für die Leiste
   function bildchen(sz, px, ziel, gier, nick, dist) { const w = Math.min(px, cv.width, cv.height), c = document.createElement('canvas'); c.width = c.height = w; kamera(ziel, gier, nick, dist, .5, 0, 0, 1); zeichne(sz, {w, h: w, ohneBoden: true}); c.getContext('2d').drawImage(cv, 0, cv.height - w, w, w, 0, 0, w, w); return c; }
-  return {gl, S, netz, erneuern, groesse, kamera, aufBild, zeichne, treffer, sicht, bildchen};
+  return {gl, S, karte, netz, erneuern, groesse, kamera, aufBild, zeichne, treffer, sicht, bildchen};
 };
 window.MotorForm = {M, PI, len, eins, kreuz, kanten, versetzt, kreis, bogen, rund, dreiecke, richtung, flaeche, zug, deckel, dreh, walze, rohr, setze, samt, schraube, zahnrad};
 })();

@@ -1,0 +1,43 @@
+/* Wissen · Erdinneres: Reise zum Mittelpunkt (baut auf schau.css auf) */
+#rgrund{position:fixed;inset:0;width:100%;height:100%;z-index:1;opacity:0;transition:opacity .4s;pointer-events:none}
+body[data-modus=reise]:not(.wechsel) #rgrund{opacity:1}
+body[data-modus=reise] #linien,body[data-modus=reise] #marken{display:none}
+body[data-modus=reise] [data-a=tour]{display:grid}
+#reise{position:fixed;inset:0;z-index:3;overflow-y:auto;overflow-x:hidden;opacity:0;pointer-events:none;transition:opacity .35s;scrollbar-width:none;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;cursor:grab;-webkit-mask-image:linear-gradient(transparent 60px,#000 96px);mask-image:linear-gradient(transparent 60px,#000 96px)}
+#reise::-webkit-scrollbar{display:none}
+body[data-modus=reise]:not(.laden):not(.wechsel) #reise{opacity:1;pointer-events:auto}
+#reise .band{position:relative;overflow:hidden}
+.rs{position:absolute;display:grid;align-items:center;gap:14px;text-align:left;color:var(--text);transform:translateY(calc(var(--my) - 50%));padding:9px;border-radius:22px;background:rgba(4,16,27,.80);border:1.5px solid color-mix(in srgb,var(--f) 45%,transparent);transition:border-color .25s,box-shadow .25s}
+.rs::before{content:"";position:absolute;top:50%;height:1.5px;background:var(--f);width:var(--steg);opacity:.85}
+.rs::after{content:"";position:absolute;top:50%;width:13px;height:13px;margin-top:-6.500px;border-radius:50%;background:var(--f);box-shadow:0 0 12px var(--f)}
+.rs .zb{display:grid;place-items:center;overflow:hidden;border-radius:15px;color:var(--f);background:rgba(255,255,255,.05)}
+.rs .zb img{display:block;width:100%;height:100%;object-fit:cover}
+.rs .zb svg{width:58%;height:58%;stroke-width:1.3}
+.rs.mo .zb{position:relative}.rs.mo .zb::after{content:"3D";position:absolute;right:5px;bottom:5px;font:700 11px/1 Barlow;color:#052028;background:var(--f);border-radius:6px;padding:3px 5px}
+.rs .zx{min-width:0}
+.rs em{display:block;font-style:normal;font-weight:600;color:var(--f);font-size:16px;line-height:1.2}
+.rs b{display:block;font-weight:600;font-size:20px;line-height:1.18}
+.rs small{display:block;color:#c3d2d8;font-size:15px;line-height:1.3;margin-top:2px}
+.rs.an,.rs.nah{border-color:var(--f);box-shadow:0 0 28px color-mix(in srgb,var(--f) 38%,transparent)}
+.rs.nah{background:rgba(4,16,27,.90)}
+
+.quer .rs{--steg:46px;left:calc(var(--sx) + 78px);width:min(390px,calc(var(--fr) - var(--sx) - 142px));grid-template-columns:140px 1fr}
+.quer .rs::before{left:-48px}.quer .rs::after{left:-54px}
+.quer .rs.links{left:auto;right:calc(100% - var(--sx) + 78px);width:min(390px,calc(var(--sx) - var(--fl) - 96px))}
+.quer .rs.links::before{left:auto;right:-48px}.quer .rs.links::after{left:auto;right:-54px}
+.quer .zb{height:94px}
+.quer.gross .rs{--steg:60px;left:calc(var(--sx) + 104px);width:min(560px,calc(var(--fr) - var(--sx) - 190px));grid-template-columns:210px 1fr;gap:20px;padding:13px}.quer.gross .rs.links{left:auto;right:calc(100% - var(--sx) + 104px);width:min(560px,calc(var(--sx) - var(--fl) - 124px))}.quer.gross .rs::before{left:-62px}.quer.gross .rs::after{left:-68px}.quer.gross .rs.links::before{left:auto;right:-62px}.quer.gross .rs.links::after{left:auto;right:-68px}.quer.gross .zb{height:138px}.gross .rs em{font-size:22px}.gross .rs b{font-size:29px}.gross .rs small{font-size:20px}
+.quer.flach .rs{--steg:34px;left:calc(var(--sx) + 58px);width:min(340px,calc(var(--fr) - var(--sx) - 110px));grid-template-columns:96px 1fr;gap:10px;padding:7px}.quer.flach .rs.links{left:auto;right:calc(100% - var(--sx) + 58px);width:min(300px,calc(var(--sx) - var(--fl) - 70px))}.quer.flach .rs::before{left:-36px}.quer.flach .rs::after{left:-42px}.quer.flach .rs.links::before{left:auto;right:-36px}.quer.flach .rs.links::after{left:auto;right:-42px}.quer.flach .zb{height:64px}.flach .rs em{font-size:13px}.flach .rs b{font-size:16px}.flach .rs small{font-size:12.5px}
+.quer.ein .rs.links{left:calc(var(--sx) + 78px);right:auto;width:min(390px,calc(var(--fr) - var(--sx) - 142px))}.quer.ein .rs.links::before{left:-48px;right:auto}.quer.ein .rs.links::after{left:-54px;right:auto}
+.quer.gross.ein .rs.links{left:calc(var(--sx) + 104px);right:auto;width:min(560px,calc(var(--fr) - var(--sx) - 190px))}.quer.gross.ein .rs.links::before{left:-62px;right:auto}.quer.gross.ein .rs.links::after{left:-68px;right:auto}
+.quer.flach.ein .rs.links{left:calc(var(--sx) + 58px);right:auto;width:min(340px,calc(var(--fr) - var(--sx) - 110px))}.quer.flach.ein .rs.links::before{left:-36px;right:auto}.quer.flach.ein .rs.links::after{left:-42px;right:auto}
+.hoch .rs{--steg:20px;left:80px;right:48px;grid-template-columns:104px 1fr}
+.hoch .rs::before{left:-22px}.hoch .rs::after{left:-27px}
+.hoch .zb{height:88px}.hoch .rs b{font-size:18.5px}.hoch .rs small{font-size:14.5px}
+.hoch.gross .rs{--steg:44px;left:182px;right:110px;grid-template-columns:240px 1fr;gap:24px;padding:14px;max-width:760px}.hoch.gross .rs::before{left:-46px}.hoch.gross .rs::after{left:-52px}.hoch.gross .zb{height:156px}.hoch.gross .rs b{font-size:32px}.hoch.gross .rs small{font-size:22px}
+
+body[data-modus=reise] #leiste button{width:auto;min-width:clamp(88px,6.6vw,126px);padding:15px 14px 18px}
+body[data-modus=reise] #leiste button.an b{color:var(--tf);font-weight:600}
+body[data-modus=reise] #tafel{background:linear-gradient(170deg,#1a120c,#0c0a0e)}
+@media (max-width:640px){#reise{-webkit-mask-image:linear-gradient(transparent 118px,#000 150px);mask-image:linear-gradient(transparent 118px,#000 150px)}body[data-modus=reise] #leiste{gap:4px;padding:0 6px}body[data-modus=reise] #leiste button{flex:1 1 auto;min-width:0;padding:10px 3px 13px;font-size:12px;line-height:1.1}}
+@media (max-height:560px) and (orientation:landscape){body[data-modus=reise] #leiste button{padding:9px 7px 11px;min-width:0}}

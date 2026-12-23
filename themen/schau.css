@@ -1,0 +1,45 @@
+/* Wissen · Schau: gemeinsame Bühne für Themen mit 3D-Modellen (baut auf sonnensystem.css, meer.css und stil.css auf) */
+#vorhang .welle{background:radial-gradient(circle at 34% 28%,#fff,#ffd98a 38%,#c9772a 76%,#3a1c08);box-shadow:0 0 60px rgba(255,190,90,.45)}
+body[data-modus=modell] [data-a=tour]{display:grid}
+body:not([data-modus=modell]) [data-a=schnitt],body:not([data-modus=modell]) [data-a=zerlegen]{display:none}
+body:not([data-modus=modell]) #all{opacity:0;pointer-events:none}
+#zeit .datum b{font-size:clamp(28px,4.2vmin,48px)!important}
+[data-a=schnitt].an,[data-a=zerlegen].an{background:linear-gradient(180deg,#92e6fe,#3bbce0);color:#052028}
+[data-a=schnitt].aus,[data-a=zerlegen].aus{display:none}
+#leiste button b{font-size:1em}
+#leiste button::before{display:none}
+#leiste button{padding:14px 6px 16px}
+#leiste button i{font:600 .86em/1 Barlow;font-style:normal;color:var(--tf);margin-bottom:4px}
+#marken button{transition:opacity .3s,border-color .2s,color .2s}
+#linien path{fill:none;stroke:rgba(190,232,248,.62);stroke-width:1.2;transition:opacity .3s}
+#linien circle{fill:#7fe3ff;stroke:rgba(2,12,20,.85);stroke-width:1.5;transition:opacity .3s}
+body.wechsel #linien,body.wechsel #marken{opacity:0;transition:opacity .15s}
+.ablauf{list-style:none;margin:0;padding:0}
+.ablauf button{width:calc(100% + 24px);margin:0 -12px;display:grid;grid-template-columns:34px 1fr;gap:13px;text-align:left;padding:12px;border-radius:16px;border:1px solid transparent;transition:background .25s,border-color .25s}
+.ablauf i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:600 16px/1 Barlow;color:#061e24;background:#73daf6}
+.ablauf b{display:block;font:500 20px/1.25 Barlow,sans-serif}
+.ablauf span span{display:block;color:#d5dcdc;font-size:16.5px;line-height:1.42}
+.ablauf button.an{background:rgba(255,255,255,.06);border-color:var(--gold)}
+.kacheln img{display:block;width:100%;aspect-ratio:8/5;object-fit:cover;background:#0a2a3d}
+.pille.voll{width:100%;justify-content:center}
+#tafel .pille.voll,#tafel .wahlreihe .pille{display:flex;align-items:center;justify-content:center;min-height:48px;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.tun{display:grid;gap:10px;margin:2px 0 18px;padding:14px;border-radius:18px;background:rgba(115,218,246,.07);border:1px solid rgba(115,218,246,.22)}
+.tun .regler{margin:0}
+.tun .pille.an{background:linear-gradient(180deg,#92e6fe,#3bbce0);color:#052028;font-weight:600}
+.wahlreihe{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.wahlreihe>span{flex:1 0 100%;font-size:15.5px;color:#cfdadd}.wahlreihe .pille{flex:1 1 auto;padding:0 12px}
+#tafel .tusatz{margin:0;color:#d9f4ff;min-height:1.4em}
+.tusatz .morse{display:block;font:600 24px/1.2 Barlow,sans-serif;letter-spacing:.12em;color:#ffd98a}
+.gleich{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 14px}
+.gleich div{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10)}
+.gleich b{display:block;font:600 24px/1.1 Barlow,sans-serif;color:#bdf1ff;margin-bottom:4px}.gleich small{color:#c3d2d8;font-size:15px;line-height:1.3;display:block}
+.leute{list-style:none;margin:0;padding:0}.leute li{padding:12px 0;border-top:1px solid rgba(255,255,255,.08)}.leute li:first-child{border-top:0}.leute b{display:block;font:500 19px/1.25 Barlow,sans-serif;color:#bdf1ff}.leute em{font-style:normal;color:var(--gold);margin-right:8px;font-weight:600}.leute span{color:#dfe5e4}
+.zeichen{display:grid;place-items:center;height:150px;border-radius:18px;margin:0 0 16px;color:var(--f);background:radial-gradient(circle at 50% 55%,color-mix(in srgb,var(--f) 26%,transparent),rgba(255,255,255,.03) 70%);border:1px solid rgba(255,255,255,.09)}
+.zeichen svg{width:96px;height:96px;stroke-width:1.1;filter:drop-shadow(0 0 10px var(--f))}
+.vorschau{position:relative;display:block;width:100%;border-radius:18px;overflow:hidden;margin:0 0 16px;border:1px solid var(--gold2)}
+.vorschau img{display:block;width:100%;aspect-ratio:8/5;object-fit:cover;background:#0a2436}
+.vorschau span{position:absolute;right:12px;bottom:12px;padding:11px 17px;border-radius:99px;background:linear-gradient(180deg,#92e6fe,#3bbce0);color:#052028;font-weight:600}
+.wirkung{margin:0 0 18px;padding:13px 16px;border-radius:16px;background:rgba(255,255,255,.045);border-left:4px solid var(--f)}
+.wirkung b{color:var(--f);font-weight:600}#tafel .wirkung p{margin:2px 0 0}
+@media (max-width:640px){#leiste button{padding:10px 2px 12px}#zeit::before{bottom:calc(-1*var(--rand) - 130px)!important;height:470px!important}#leiste{z-index:21}#marken button{font-size:13px;padding:7px 9px}}
+@media (max-height:560px) and (orientation:landscape){#leiste button i{display:none}#leiste button{padding:9px 8px 11px}#zeit .datum b{font-size:24px!important}#marken button{font-size:12.5px;padding:6px 9px}}
+@media (min-width:1600px) and (min-height:1000px),(min-width:1000px) and (min-height:1600px){.ablauf span span,.leute span{font-size:19px}.gleich small{font-size:17px}.wahlreihe>span{font-size:18px}}

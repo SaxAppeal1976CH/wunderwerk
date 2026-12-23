@@ -21,7 +21,9 @@ const SPRUNG = {
     const M = window.__wetter; if (Z[0] === 'szene') { M.szene(Z[1]); if (Z[2]) setTimeout(() => M.fokus(+Z[2]), 1700); } else if (Z[0] === 'lehre') M.lehreTafel(Z[1]); else if (Z[0] === 'karte') M.modus(Z[1], () => window.WetterGlobus.kapitel(Z[2]));
   }
 };
-if (SPRUNG[seite]) warte(() => window.__ready, () => setTimeout(() => { try { SPRUNG[seite](); window.__gezeigt = true; } catch (e) { console.error(e); } }, 250));
+// alle Themen mit der Schau-Bühne: modell.<id>[.<teil>], lehre.<id>, <modus>.<id>
+const schau = () => { const M = window.__schau; if (Z[0] === 'modell') { M.modell(Z[1]); if (Z[2]) setTimeout(() => M.fokus(+Z[2]), 1700); } else if (Z[0] === 'lehre') M.lehreTafel(Z[1]); else if (M.D.modi && M.D.modi[Z[0]]) M.modus(Z[0], () => M.D.modi[Z[0]].waehle(Z[1])); };
+warte(() => window.__ready, () => setTimeout(() => { const f = SPRUNG[seite] || (window.__schau && schau); if (!f) return; try { f(); window.__gezeigt = true; } catch (e) { console.error(e); } }, 250));
 // Adresse aufräumen: beim Neuladen beginnt das Thema wieder normal
 history.replaceState(null, '', location.pathname);
 })();
