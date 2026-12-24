@@ -49,17 +49,19 @@ function bodenZeigen() { // Teilstriche drehen mit dem Ring
 const besucht = new Set(lager.get('besucht', [])); let pos = 0, ziel = 0, tempo = 0, zug = null, aktiv = -1, wach = true;
 { const z = lager.get('zuletzt', ''), i = T.findIndex(t => t.id === z); if (i > 0) pos = ziel = i; }
 const IT = T.map((t, i) => { const e = document.createElement('div'); e.className = 'it' + (t.hin ? '' : ' bald'); e.innerHTML = `<img src="bilder/${t.b}-klein.webp" alt="" draggable="false"><span>${esc(t.k || t.n)}</span>`; e.dataset.i = i; $('#vorn').appendChild(e); return {e, img: e.firstChild, sp: e.lastChild, vorn: true, x: 0, y: 0, g: 0, o: 0}; });
+let breitWahl = 0; // Breite von Titel und Knopf: Nachbarn weichen aus
 function lage() {
   const {CX, CY, RX, RY, item, schrift, R, hoch, flach} = M;
   IT.forEach((q, i) => {
     const d = mod(i - pos), a = winkel(d), x = CX + Math.sin(a) * RX, z = Math.cos(a), y = CY + z * RY, k = (z + 1) / 2, g = item * (flach ? .28 + .72 * k : .40 + .60 * k), ad = Math.abs(d); let o = (.42 + .58 * k) * (T[i].hin ? 1 : .74) * stufe(.30, .92, ad) * (1 - stufe(8.3, 8.9, ad));
     if (hoch) o *= 1 - stufe(2.15, 2.7, ad); else { const nah = Math.hypot(x - M.mx, y - M.my) - R; if (z < .15) o *= stufe(-g * .1, g * .32, nah); }
     const f = Math.max(schrift * (.66 + .34 * k), 0), label = flach ? ad < 3.4 : f >= 12 || k > .5, vorn = z > -.05; if (vorn !== q.vorn) { q.vorn = vorn; $(vorn ? '#vorn' : '#hinten').appendChild(q.e); }
-    q.x = x; q.y = y; q.g = g; q.o = o; q.e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; q.e.style.opacity = o.toFixed(3); q.e.style.visibility = o < .02 ? 'hidden' : 'visible'; q.e.style.zIndex = Math.round(k * 100); q.img.style.transform = `scale(${(g / 200).toFixed(4)})`; let rueck = 0; if (hoch) { q.b = q.b || q.e.lastChild.textContent.length * .51; rueck = -Math.sign(d) * schrift * Math.max(0, 1 - Math.abs(ad - 1)); const halb = q.b * f * .5 + 3; rueck += Math.min(0, M.W - halb - x - rueck) + Math.max(0, halb - x - rueck); }
+    q.x = x; q.y = y; q.g = g; q.o = o; q.e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; q.e.style.opacity = o.toFixed(3); q.e.style.visibility = o < .02 ? 'hidden' : 'visible'; q.e.style.zIndex = Math.round(k * 100); q.img.style.transform = `scale(${(g / 200).toFixed(4)})`; let rueck = 0; if (hoch) { q.b = q.b || q.e.lastChild.textContent.length * .51; rueck = -Math.sign(d) * schrift * Math.max(0, 1 - Math.abs(ad - 1)); const halb = q.b * f * .5 + 3; rueck += Math.min(0, M.W - halb - x - rueck) + Math.max(0, halb - x - rueck); } else if (flach && breitWahl && ad < 1.9) { q.b = q.b || q.e.lastChild.textContent.length * .51; rueck = Math.sign(d) * Math.max(0, breitWahl / 2 + 12 + q.b * f * .5 - Math.abs(x - CX)) * Math.max(0, 1 - Math.abs(ad - 1) * 1.1); }
     q.sp.style.cssText = `top:${(g * .5 - g * .03).toFixed(1)}px;margin-left:${rueck.toFixed(1)}px;font-size:${f.toFixed(1)}px;${label ? '' : 'visibility:hidden'}`;
   });
   bodenZeigen();
 }
+const wahlMessen = () => { const a = $('#wahl h2').getBoundingClientRect(), b = $('#los').getBoundingClientRect(); breitWahl = Math.max(0, b.right - a.left); wach = true; };
 const zu = i => { ziel = pos + mod(i - pos); tempo = 0; wach = true; };
 
 // ---------- Mitte ----------
@@ -70,7 +72,7 @@ function zeigen(i, sofort) {
   if (bild) { const alt = bild; alt.classList.add('alt'); setTimeout(() => alt.remove(), 600); }
   const e = bild = document.createElement('div'); e.className = 'bild ' + (leo ? 'leo' : 'ding') + (sofort ? '' : ' neu'); e.innerHTML = leo ? '<img class="p2" src="bilder/vitruv-b.webp" alt=""><img class="p1" src="bilder/vitruv-a.webp" alt="">' : `<img src="bilder/${t.b}.webp" alt="">`; bildLegen(); $('#holo').appendChild(e); e.offsetWidth; const auf = () => e.classList.remove('neu'), im = e.lastChild; if (im.decode) im.decode().then(auf, auf); else auf(); setTimeout(auf, 900);
   body.classList.toggle('leonardo', leo); const w = $('#wahl'), z = $('#zahlen'), l = $('#linien'); w.classList.add('wechsel'); z.classList.add('weg'); l.classList.add('weg'); clearTimeout(wartet);
-  wartet = setTimeout(() => { $('h2', w).textContent = innerWidth < 1000 && t.k || t.n; $('.satz', w).textContent = t.s; const b = $('#los'); b.classList.toggle('bald', !t.hin); $('span', b).textContent = t.hin ? 'Eintauchen' : 'Kommt bald'; w.classList.remove('wechsel'); z.innerHTML = t.z.map((q, k) => `<div class="zahl${k === 2 ? ' links' : ''}"><b>${esc(q[0])}</b><span>${esc(q[1])}</span></div>`).join(''); zahlenLegen(); z.classList.remove('weg'); l.classList.remove('weg'); }, sofort ? 0 : 260);
+  wartet = setTimeout(() => { $('h2', w).textContent = innerWidth < 1000 && t.k || t.n; $('.satz', w).textContent = t.s; const b = $('#los'); b.classList.toggle('bald', !t.hin); $('span', b).textContent = t.hin ? 'Eintauchen' : 'Kommt bald'; wahlMessen(); w.classList.remove('wechsel'); z.innerHTML = t.z.map((q, k) => `<div class="zahl${k === 2 ? ' links' : ''}"><b>${esc(q[0])}</b><span>${esc(q[1])}</span></div>`).join(''); zahlenLegen(); z.classList.remove('weg'); l.classList.remove('weg'); }, sofort ? 0 : 260);
 }
 function zahlenLegen() {
   const Z = [...document.querySelectorAll('.zahl')], l = $('#linien'); if (Z.length < 3) return; const {W, H, R, mx, my, hoch, flach} = M; l.innerHTML = '';

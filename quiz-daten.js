@@ -149,5 +149,15 @@ window.QUIZ = [
 ['urzeit', 'Was half den Insekten der Kohlezeit vermutlich, so gross zu werden?', 'Mehr Sauerstoff in der Luft', 'Insekten atmen durch feine Röhren. Mit mehr Sauerstoff reicht die Luft weiter in den Körper.', ['Viel kälteres Wetter', 'Mehr Salz im Meer']],
 ['urzeit', 'Die Erdgeschichte als ein Tag: Wann kommt der Mensch?', 'Sechs Sekunden vor Mitternacht', 'Uns gibt es seit rund 300 000 Jahren, die Erde seit 4,5 Milliarden.', ['Um zwölf Uhr mittags', 'Um sechs Uhr abends']],
 ['urzeit', 'Wie kamen junge Ichthyosaurier zur Welt?', 'Lebend und im Wasser', 'Man kennt versteinerte Mütter mit Jungen im Bauch. An Land konnten sie nicht mehr.', ['Aus Eiern am Strand', 'Aus Eiern im Seegras']],
-['urzeit', 'Welches Massensterben war das schlimmste?', 'Das am Ende des Perms', 'Vor 252 Millionen Jahren starben im Meer rund neun von zehn Arten. Schuld waren riesige Vulkane.', ['Das am Ende der Kreide', 'Das am Ende der Trias']]
+['urzeit', 'Welches Massensterben war das schlimmste?', 'Das am Ende des Perms', 'Vor 252 Millionen Jahren starben im Meer rund neun von zehn Arten. Schuld waren riesige Vulkane.', ['Das am Ende der Kreide', 'Das am Ende der Trias']],
+['licht', 'Welche Farbe wird im Prisma am stärksten geknickt?', 'Violett', 'Im Glas läuft violettes Licht etwas langsamer als rotes. Darum biegt es stärker ab.', ['Rot', 'Grün']],
+['licht', 'Was ergibt rotes und grünes Licht zusammen?', 'Gelb', 'So macht es jeder Bildschirm. Gelbe Punkte hat er keine, nur rote, grüne und blaue.', ['Braun', 'Blau']],
+['licht', 'Welche Farbe steckt im blauen Flügel des Morphofalters?', 'Braun', 'Das Blau entsteht nur durch winzige Rillen, die das Licht zurückwerfen.', ['Blau', 'Violett']],
+['licht', 'Warum glüht das Glühwürmchen?', 'Es sucht einen Partner', 'Das Weibchen sitzt im Gras und leuchtet. Die Männchen fliegen zum Licht.', ['Es ist ihm zu kalt', 'Es will Fliegen anlocken']],
+['licht', 'Wie lange ist Sonnenlicht bis zur Erde unterwegs?', 'Gut acht Minuten', 'Die Sonne ist rund 150 Millionen Kilometer weg. Du siehst sie also immer von früher.', ['Gut acht Sekunden', 'Gut acht Stunden']],
+['licht', 'Was ist im Auge auf der Netzhaut anders als in echt?', 'Das Bild steht auf dem Kopf', 'Die Linse dreht alles um. Dein Gehirn stellt es wieder richtig.', ['Das Bild ist schwarzweiss', 'Das Bild ist grösser']],
+['licht', 'Warum bleibt Licht in einer Glasfaser gefangen?', 'Es prallt am Rand immer wieder ab', 'Trifft es flach genug auf den Rand, kommt nichts hinaus. Das heisst Totalreflexion.', ['Die Faser ist innen schwarz', 'Ein Magnet hält es fest']],
+['licht', 'Aus welchen Farben druckt eine Druckmaschine ein Foto?', 'Cyan, Magenta, Gelb und Schwarz', 'Feine Punkte in vier Farben. Erst aus Abstand wird daraus ein Bild.', ['Rot, Grün und Blau', 'Rot, Blau und Weiss']],
+['licht', 'Woher kommt die nasse Stelle auf der heissen Strasse?', 'Du siehst ein Stück Himmel', 'Heisse Luft über dem Asphalt biegt das Licht nach oben. Es sieht aus wie ein Spiegel.', ['Vom Regen der Nacht', 'Vom schwitzenden Teer']],
+['licht', 'Welche Farbe hat ein sehr heisser Stern?', 'Bläulich', 'Je heisser etwas glüht, desto blauer wird es. Rote Sterne sind die kühleren.', ['Rot', 'Orange']]
 ];
