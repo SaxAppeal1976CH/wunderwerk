@@ -169,5 +169,15 @@ window.QUIZ = [
 ['tierwelt', 'Wie oft schlägt das Herz eines Murmeltiers im Winterschlaf?', 'Rund 5-mal pro Minute', 'Im Sommer sind es über 100. So spart es Fett.', ['Rund 60-mal pro Minute', 'Gar nicht']],
 ['tierwelt', 'Wie viele Halswirbel hat eine Giraffe?', 'Sieben, wie du', 'Jeder einzelne ist aber rund 25 Zentimeter lang.', ['Vierundzwanzig', 'Nur zwei']],
 ['tierwelt', 'Warum läuft eine Spinne nicht in die eigene Falle?', 'Sie geht auf den trockenen Fäden', 'Nur die Spirale klebt. Die Speichen sind trocken.', ['Ihr Netz klebt nie', 'Sie hat Schuhe aus Wachs']],
-['tierwelt', 'Welches Tier war in der Schweiz ausgerottet und ist wieder da?', 'Der Steinbock', 'Seit 1911 lebt er wieder in unseren Bergen. Heute sind es über 15 000.', ['Das Murmeltier', 'Der Fuchs']]
+['tierwelt', 'Welches Tier war in der Schweiz ausgerottet und ist wieder da?', 'Der Steinbock', 'Seit 1911 lebt er wieder in unseren Bergen. Heute sind es über 15 000.', ['Das Murmeltier', 'Der Fuchs']],
+['laender', 'Wäre die Welt ein Dorf mit 100 Menschen: Wie viele kämen aus Asien?', 'Rund 59', 'Mehr als jeder zweite Mensch lebt dort. Aus Europa kämen nur 9.', ['Rund 30', 'Rund 85']],
+['laender', 'Wie viele von 100 Menschen auf der Welt leben noch ohne Strom?', 'Rund 8', 'Das sind rund 655 Millionen Menschen. Die meisten leben in Afrika südlich der Sahara.', ['Rund 1', 'Rund 40']],
+['laender', 'Welche Muttersprache haben die meisten Menschen?', 'Mandarin', 'Rund 12 von 100 Menschen. Englisch können viele, aber nur 4 von 100 haben es als Muttersprache.', ['Englisch', 'Spanisch']],
+['laender', 'Auf vielen Weltkarten sieht Grönland fast so gross aus wie Afrika. Und in echt?', 'Afrika ist rund 14-mal so gross', 'Eine Kugel lässt sich nicht flach drücken, ohne sie zu dehnen. Nahe am Pol wird alles riesig.', ['Beide sind gleich gross', 'Grönland ist etwas grösser']],
+['laender', 'Neun Kinder haben 5 Franken, eines hat 500. Was sagt mehr über die Gruppe?', 'Die Mitte', 'Der Durchschnitt wäre über 50 Franken, obwohl neun von zehn nur 5 haben.', ['Der Durchschnitt', 'Der höchste Wert']],
+['laender', 'Warum steht der Burj Khalifa ruhig im Wind?', 'Seine Form ändert sich auf jeder Höhe', 'So kommen die Wirbel durcheinander und schaukeln ihn nicht auf.', ['Er ist innen mit Sand gefüllt', 'Er hängt an unsichtbaren Seilen']],
+['laender', 'Womit stellt man bei Big Ben die Uhr ganz fein ein?', 'Mit alten Pennys auf dem Pendel', 'Ein Penny mehr, und die Uhr geht 0,4 Sekunden am Tag schneller.', ['Mit einem Magneten', 'Mit warmer Luft']],
+['laender', 'Kann man die Chinesische Mauer vom Mond aus sehen?', 'Nein, sie ist viel zu schmal', 'Lang ist sie zwar sehr, aber nur ein paar Meter breit.', ['Ja, ganz deutlich', 'Ja, aber nur nachts']],
+['laender', 'Wie warm wird der Fels im tiefsten Teil des Gotthard-Basistunnels?', 'Bis 50 Grad', 'Darüber liegen bis 2300 Meter Berg. Ohne Kühlung könnte dort niemand arbeiten.', ['Rund 5 Grad', 'Über 200 Grad']],
+['laender', 'Warum hält ein Bogen aus Stein mehr als ein Balken aus Stein?', 'Die Steine drücken nur aufeinander', 'Stein mag Druck, aber keinen Zug. Ein Balken wird unten gezogen und bricht.', ['Ein Bogen ist leichter', 'Im Bogen steckt immer Eisen']]
 ];
