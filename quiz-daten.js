@@ -129,5 +129,15 @@ window.QUIZ = [
 ['computer', 'Was macht die Computermaus mit der kleinen Lampe an der Unterseite?', 'Sie fotografiert den Tisch', 'Viele Bilder pro Sekunde. Aus den Unterschieden rechnet sie aus, wohin du fährst.', ['Sie wärmt die Hand', 'Sie zeigt nur, dass sie an ist']],
 ['computer', 'Was ist ein Byte?', 'Acht Bits', 'Damit gibt es 256 Muster. Genug für einen Buchstaben.', ['Ein Bit mit Strom', 'Tausend Bits']],
 ['computer', 'Welches Passwort ist am schwersten zu knacken?', 'Ein langes aus mehreren zufälligen Wörtern', 'Jedes Zeichen mehr vervielfacht die Möglichkeiten. Länge schlägt kompliziert.', ['Ein kurzes mit Ausrufezeichen', 'Der eigene Name mit Geburtsjahr']],
-['computer', 'Was vergisst der Arbeitsspeicher, wenn der Strom weg ist?', 'Alles', 'Er ist dafür sehr schnell. Zum Behalten gibt es die SSD oder die Festplatte.', ['Nichts', 'Nur die Bilder']]
+['computer', 'Was vergisst der Arbeitsspeicher, wenn der Strom weg ist?', 'Alles', 'Er ist dafür sehr schnell. Zum Behalten gibt es die SSD oder die Festplatte.', ['Nichts', 'Nur die Bilder']],
+['mikrowelt', 'Was ist am kleinsten?', 'Ein Atom', 'Ein Grippevirus ist fast tausendmal grösser, ein Bakterium noch viel mehr.', ['Ein Grippevirus', 'Ein Bakterium']],
+['mikrowelt', 'Gegen was nützt ein Antibiotikum?', 'Gegen Bakterien', 'Viren leben nicht richtig. Darum kann man sie damit auch nicht töten.', ['Gegen Viren', 'Gegen beides']],
+['mikrowelt', 'Was findest du zwischen Atomkern und Elektronen?', 'Nichts', 'Wäre der Kern so gross wie eine Murmel, wäre das Atom fast einen halben Kilometer breit.', ['Luft', 'Eine klebrige Masse']],
+['mikrowelt', 'Mit wie vielen Buchstaben ist dein Erbgut geschrieben?', 'Mit vier', 'A, T, G und C. Rund drei Milliarden davon stehen hintereinander.', ['Mit 26', 'Mit zwei']],
+['mikrowelt', 'Aus welchem Stoff ist ein Diamant?', 'Aus Kohlenstoff', 'Genau wie die Mine im Bleistift. Nur die Anordnung der Atome ist anders.', ['Aus gepresstem Glas', 'Aus Salz']],
+['mikrowelt', 'Ein Bakterium teilt sich alle 20 Minuten. Wie viele sind es nach fünf Stunden?', 'Über 32 000', 'Fünfzehnmal verdoppelt. Darum gehört Essen in den Kühlschrank.', ['15', 'Rund 300']],
+['mikrowelt', 'Welches Tier überlebte ungeschützt im Weltall?', 'Das Bärtierchen', '2007 flogen einige mit einer Rakete mit. Die meisten überlebten das Vakuum.', ['Die Ameise', 'Der Regenwurm']],
+['mikrowelt', 'Wo wurde das Mikroskop erfunden, das einzelne Atome zeigt?', 'In Rüschlikon bei Zürich', 'Gerd Binnig und Heinrich Rohrer bauten es 1981. Dafür gab es den Nobelpreis.', ['In New York', 'In Tokio']],
+['mikrowelt', 'Warum schwimmt Eis auf dem Wasser?', 'Im Eis stehen die Teilchen weiter auseinander', 'Beim Gefrieren ordnen sie sich zu einem Gitter mit Löchern. Darum ist Eis leichter.', ['Im Eis ist immer Luft', 'Kaltes ist immer leichter']],
+['mikrowelt', 'Wie viele neue rote Blutzellen baut dein Körper pro Sekunde?', 'Rund zwei Millionen', 'Jede lebt rund 120 Tage. Dann wird sie abgebaut und ersetzt.', ['Rund 200', 'Rund 20 000']]
 ];

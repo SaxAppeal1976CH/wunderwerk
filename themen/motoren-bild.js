@@ -79,9 +79,9 @@ function zahnrad(z, r, {kopf = 2, fuss = 2.4, innen = false} = {}) { const P = [
 
 // ---------- Zeichnen ----------
 const V3 = '#version 300 es\nprecision highp float;precision highp int;\n';
-const TEIL_V = V3 + `layout(location=0) in vec3 aP; layout(location=1) in vec3 aN; layout(location=2) in vec2 aT; uniform mat4 uVP,uM,uSM; out vec3 vW,vN,vL,vNL; out vec2 vT; out vec4 vS;
-void main(){ vec4 w=uM*vec4(aP,1.); vW=w.xyz; mat3 m=mat3(uM); vec3 k=vec3(dot(m[0],m[0]),dot(m[1],m[1]),dot(m[2],m[2])); vN=m*(aN/k); vL=aP; vNL=aN; vT=aT; vS=uSM*vec4(w.xyz+normalize(vN)*1.4,1.); gl_Position=uVP*w; }`;
-const TEIL_F = V3 + `precision highp sampler2DShadow; in vec3 vW,vN,vL,vNL; in vec2 vT; in vec4 vS; out vec4 o;
+const TEIL_V = V3 + `layout(location=0) in vec3 aP; layout(location=1) in vec3 aN; layout(location=2) in vec2 aT; layout(location=3) in vec4 aR; uniform mat4 uVP,uM,uSM; out vec3 vW,vN,vL,vNL; out vec2 vT; out vec4 vS,vR;
+void main(){ vec4 w=uM*vec4(aP,1.); vW=w.xyz; mat3 m=mat3(uM); vec3 k=vec3(dot(m[0],m[0]),dot(m[1],m[1]),dot(m[2],m[2])); vN=m*(aN/k); vL=aP; vNL=aN; vT=aT; vR=aR; vS=uSM*vec4(w.xyz+normalize(vN)*1.4,1.); gl_Position=uVP*w; }`;
+const TEIL_F = V3 + `precision highp sampler2DShadow; in vec3 vW,vN,vL,vNL; in vec2 vT; in vec4 vS,vR; out vec4 o;
 uniform vec3 uAuge,uF,uGlut,uLicht,uLP,uLF,uTag; uniform vec2 uDr; uniform vec3 uMi; uniform float uBl,uMe,uRa,uAl,uFade,uSch,uWahl,uZeit,uLauf,uTief,uSeite; uniform int uMus; uniform mat4 uM3; uniform sampler2DShadow uS; uniform sampler2D uK;
 float h31(vec3 p){ p=fract(p*vec3(.1031,.1030,.0973)); p+=dot(p,p.yxz+33.33); return fract((p.x+p.y)*p.z); }
 float rau(vec3 p){ vec3 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(mix(h31(i),h31(i+vec3(1,0,0)),f.x),mix(h31(i+vec3(0,1,0)),h31(i+vec3(1,1,0)),f.x),f.y),mix(mix(h31(i+vec3(0,0,1)),h31(i+vec3(1,0,1)),f.x),mix(h31(i+vec3(0,1,1)),h31(i+vec3(1,1,1)),f.x),f.y),f.z); }
@@ -91,6 +91,8 @@ vec3 studio(vec3 d,float r){ d=vec3(d.x*uDr.x-d.z*uDr.y,d.y,d.z*uDr.x+d.x*uDr.y)
  float a=atan(d.x,d.z); c+=vec3(.75,1.05,1.7)*smoothstep(.16+k*.8,.16-k*.1,abs(a+1.35))*smoothstep(.85+k*.3,.35,abs(d.y-.1))*(1.-.6*r);
  c+=vec3(.98,.84,.68)*smoothstep(.13+k*.8,.13-k*.1,abs(a-1.45))*smoothstep(.85+k*.3,.35,abs(d.y-.05))*(1.-.6*r);
  c+=vec3(.27,.28,.31)*smoothstep(1.4,.0,abs(a-.05))*smoothstep(1.,.2,abs(d.y)); c+=vec3(.55,.52,.5)*smoothstep(.10+k*.6,.0,abs(a-.35))*smoothstep(.7+k*.3,.2,abs(d.y-.25))*(1.-.7*r); return c; }
+// Schuppen: Abstand zur nächsten Zellgrenze (0 = Fuge)
+float zellen(vec3 q){ vec3 i=floor(q-.5); float a=9.,b=9.; for(int k=0;k<8;k++){ vec3 g=i+vec3(float(k&1),float((k>>1)&1),float(k>>2)); vec3 c=g+.5+.86*(vec3(h31(g),h31(g+17.),h31(g+41.))-.5); float d=dot(q-c,q-c); if(d<a){ b=a; a=d; } else if(d<b) b=d; } return sqrt(b)-sqrt(a); }
 float schatten(){ vec3 p=vS.xyz*.5+.5; if(any(greaterThan(abs(p-.5),vec3(.499)))) return 1.; float s=0.; for(int i=0;i<9;i++) s+=texture(uS,vec3(p.xy+vec2(float(i%3)-1.,float(i/3)-1.)*.00085,p.z-.0016)); return s/9.; }
 void main(){
  if(uFade<1.){ vec2 q=floor(mod(gl_FragCoord.xy,4.)); float b=mod(q.x*2.+q.y*3.+floor(q.x*.5+q.y)*5.,16.)/16.+.03; if(b>uFade) discard; }
@@ -122,9 +124,15 @@ void main(){
  // 18 Flamme und glühende Luft: uF = Höhe voll, Höhe aus, Körnung; uTief 1 = Strahl, 0 = Hülle. 19 Knitterfolie
  else if(uMus==18){ float q=abs(dot(n,v)),k=clamp((vL.y-uF.y)/(uF.x-uF.y),0.,1.),w=rau(vec3(vL.x*uF.z,vL.y*uF.z*.45+uZeit*uLauf,vL.z*uF.z)),s=(uTief>.5?pow(q,1.5):mix(.16,1.,pow(1.-q,1.7)))*smoothstep(0.,.6,k)*(.60+.70*w); vec3 c=uGlut*(uTief>.5?.35+1.1*q*(.35+.65*k):.55+.8*k); c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14); o=vec4(pow(clamp(c,0.,1.),vec3(1./2.2)),clamp(uAl*s,0.,1.)); return; }
  else if(uMus==19){ vec3 g=vec3(0.); for(int i=0;i<2;i++){ vec3 p=vL*(i==0?.15:.40)+float(i)*7.3; float e=.5,a=abs(2.*rau(p)-1.); g+=vec3(abs(2.*rau(p+vec3(e,0,0))-1.)-a,abs(2.*rau(p+vec3(0,e,0))-1.)-a,abs(2.*rau(p+vec3(0,0,e))-1.)-a)*(i==0?.60:.30); } n=normalize(n-g); F*=.82+.26*rau(vL*.07); }
+ // 21 Tierhaut: uF Grundfarbe, uGlut Zeichnung, vR Ruhelage und Malwert, uLauf 0 glatt, 1 Schuppen, 2 Fell oder Federn, uTief Grösse
+ else if(uMus==21){ gz=vec3(0.); vec3 q=vR.xyz; float m=smoothstep(.34,.66,vR.w+(rau(q*.17)-.5)*.42+(rau(q*.55+9.)-.5)*.16),b=smoothstep(.40,.02,vT.y); F=mix(uF,uGlut,m); F=mix(F,F*.72+vec3(.20,.165,.115),b*.72); F*=.80+.40*rau(q*.075+3.); float he=0.,kr=0.;
+  if(uLauf>1.5){ vec3 w=vec3(q.x*.10,q.y*.62,q.z*.62)/uTief; float fw=smoothstep(1.1,.35,length(fwidth(w))); float a=rau(w+rau(q*.09)*2.),d=rau(w*2.3+5.); he=(a*.7+d*.3)*1.5*uTief; kr=fw; F*=mix(1.,.62+.76*(a*.65+d*.35),fw); }
+  else if(uLauf>.5){ vec3 w=q/uTief; float fw=smoothstep(.75,.22,length(fwidth(w))),z=zellen(w); z=smoothstep(.02,.50,z); he=z*.25*uTief; kr=fw; F*=mix(1.,.74+.32*z,fw); ra=mix(ra,ra+.10*(1.-z),fw); }
+  else { he=rau(q*.5)*.5; kr=.6; }
+  vec3 p1=dFdx(vW),p2=dFdy(vW),r1=cross(p2,n),r2=cross(n,p1); float de=dot(p1,r1); vec3 gr=sign(de)*(dFdx(he)*r1+dFdy(he)*r2); n=normalize(abs(de)*n-kr*gr+n*1e-7); }
  float gl=0.; if(uMus==11) gl=1.;
  if(uMus==8){ float k=dot(n,v); if(k<.25) n=normalize(n+v*(.25-k)); } if(dot(vN,v)<0.) n=-n; { float q=dot(n,v); if(q<.01) n=normalize(n+v*(.01-q)); } float nv=max(dot(n,v),.02); vec3 f0=mix(vec3(.045),F,me),r=normalize(reflect(-v,n)+(vW-uMi)*.0040/(1.+length(vW-uMi)/110.)); float an=1.; if(me>.5&&!schnitt&&abs(vNL.z)>.97&&uMus!=3){ vec3 q=mat3(uM3)*vec3(vL.xy,0.); float l=length(q); q/=l+.001; float w=abs(dot(q,normalize(vec3(uLicht.x,uLicht.y,uLicht.z)))); an=mix(.8,.34+1.25*w*w*w,smoothstep(3.,14.,l)); an*=.94+.12*rau(vec3(l*2.6,1.,2.)); }
- float s=schatten(),nl=max(dot(n,uLicht),0.),tief=uMus==10?1.:mix(1.,.62,uTief*smoothstep(-4.,-85.,vL.z)); vec3 h=normalize(uLicht+v); float nh=max(dot(n,h),0.),a2=max(ra*ra,.02); a2*=a2; float dd=nh*nh*(a2-1.)+1.,D=a2/(3.1416*dd*dd);
+ float s=schatten(),nl=max(dot(n,uLicht),0.),tief=uMus==10||uMus==21?1.:mix(1.,.62,uTief*smoothstep(-4.,-85.,vL.z)); vec3 h=normalize(uLicht+v); float nh=max(dot(n,h),0.),a2=max(ra*ra,.02); a2*=a2; float dd=nh*nh*(a2-1.)+1.,D=a2/(3.1416*dd*dd);
  vec3 fr=f0+(max(vec3(1.-ra),f0)-f0)*pow(1.-nv,5.); float hof=mix(.55,1.,clamp(.5+.5*n.y+.25*n.z,0.,1.));
  vec3 c=F*(1.-me)*(mix(vec3(.085,.088,.115),vec3(.27,.28,.33),.5+.5*n.y)*hof*(.55+.45*s)*tief+vec3(1.55,1.48,1.36)*nl*s*tief);
  c+=studio(r,ra)*fr*tief*(.42+.58*s)*an; c+=fr*min(D,12.)*.16*nl*s*vec3(1.5,1.42,1.3)*tief;
@@ -150,6 +158,9 @@ window.MotorBild = function (cv) {
   const EINS3 = [1, 1, 1];
   function netz(o, dyn) { const v = gl.createVertexArray(), b = gl.createBuffer(); gl.bindVertexArray(v); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(o), dyn ? gl.DYNAMIC_DRAW : gl.STATIC_DRAW); [3, 3, 2].reduce((s, n, i) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, 32, s); return s + n * 4; }, 0); gl.bindVertexArray(null); let z0 = 0, z1 = 0; if (!dyn) for (let i = 2; i < o.length; i += 8) { if (o[i] < z0) z0 = o[i]; if (o[i] > z1) z1 = o[i]; } return {v, b, n: o.length / 8, z0, z1}; }
   function erneuern(m, o) { gl.bindBuffer(gl.ARRAY_BUFFER, m.b); gl.bufferData(gl.ARRAY_BUFFER, o instanceof Float32Array ? o : new Float32Array(o), gl.DYNAMIC_DRAW); m.n = o.length / 8; }
+  // Bewegte Haut: o = Ort, Normale, Bildlage (je Bild neu), R = Ruhelage und Malwert (bleibt), I = Dreiecke
+  function haut(o, R, I) { const v = gl.createVertexArray(), b = gl.createBuffer(), c = gl.createBuffer(); gl.bindVertexArray(v); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, o, gl.DYNAMIC_DRAW); [3, 3, 2].reduce((s, n, i) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, 32, s); return s + n * 4; }, 0); gl.bindBuffer(gl.ARRAY_BUFFER, c); gl.bufferData(gl.ARRAY_BUFFER, R, gl.STATIC_DRAW); gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 4, gl.FLOAT, false, 0, 0); if (I) { gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, I, gl.STATIC_DRAW); } gl.bindVertexArray(null); return {v, b, n: o.length / 8, i: I ? I.length : 0, z0: 0, z1: 0}; }
+  const los = m => { if (m.i) gl.drawElements(gl.TRIANGLES, m.i, gl.UNSIGNED_INT, 0); else gl.drawArrays(gl.TRIANGLES, 0, m.n); };
   // Funken und Gasteilchen: [x, y, z, Grösse, r, g, b, Kraft]
   const fu = {v: gl.createVertexArray(), b: gl.createBuffer()}; gl.bindVertexArray(fu.v); gl.bindBuffer(gl.ARRAY_BUFFER, fu.b); for (const i of [0, 1]) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 4, gl.FLOAT, false, 32, i * 16); } gl.bindVertexArray(null);
   // Schattenbild
@@ -177,12 +188,12 @@ window.MotorBild = function (cv) {
   function zeichne(sz, o = {}) {
     const T = sz.teile.filter(t => t.da !== false && (t.fade == null || t.fade > .02)), sm = lichtM(sz.mitte, sz.radius);
     gl.bindFramebuffer(gl.FRAMEBUFFER, sf); gl.viewport(0, 0, SG, SG); gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.disable(gl.BLEND); gl.clearDepth(1); gl.clear(gl.DEPTH_BUFFER_BIT); P.schatten.set({uSM: sm, uId: [0, 0, 0, 0]});
-    for (const t of T) if (!t.glas && !t.ohneSchatten && !(t.fade < .5)) { gl.bindVertexArray(t.m.v); P.schatten.set({uM: t.M}); gl.drawArrays(gl.TRIANGLES, 0, t.m.n); }
+    for (const t of T) if (!t.glas && !t.ohneSchatten && !(t.fade < .5)) { gl.bindVertexArray(t.m.v); P.schatten.set({uM: t.M}); los(t.m); }
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, o.w || cv.width, o.h || cv.height); gl.clearColor(...(sz.fern ? [.012, .018, .034] : [.03, .035, .06]), 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.disable(gl.DEPTH_TEST); gl.bindVertexArray(leer); if (!sz.fern) P.grund.set({uZ: [o.ox || 0, (o.oy || 0)], uAsp: (o.w || cv.width) / (o.h || cv.height), uTon: sz.ton || [0, 0, 0]}); if (!sz.fern) gl.drawArrays(gl.TRIANGLES, 0, 3); gl.enable(gl.DEPTH_TEST);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, st); const bl = sz.blitz || {p: [0, 0, 0], f: [0, 0, 0]};
     P.teil.set({uVP: S.vp, uSM: sm, uS: 0, uK: 1, uAuge: S.auge, uLicht: LICHT, uDr: DR, uMi: sz.mitte, uZeit: sz.zeit || 0, uLP: bl.p, uLF: bl.f, uTag: sz.tag || EINS3});
-    const male = t => { const s = t.stoff; gl.bindVertexArray(t.m.v); P.teil.set({uM: t.M, uM3: t.M, uF: t.farbe || s.f, uMe: s.me, uRa: s.ra, uMus: s.mus || 0, uGlut: t.glut || [0, 0, 0], uAl: t.al == null ? 1 : t.al, uFade: t.fade == null ? 1 : t.fade, uSch: +t.schnitt || 0, uWahl: t.wahl || 0, uLauf: t.lauf || 0, uBl: t.hell || 0, uTief: t.tief || 0, uSeite: t.nurVorn ? 1 : 0}); if (t.glas && (s.mus === 11 || s.mus === 8)) { for (const q of [-1, 1]) { P.teil.set({uSeite: q}); gl.drawArrays(gl.TRIANGLES, 0, t.m.n); } P.teil.set({uSeite: 0}); return; } gl.drawArrays(gl.TRIANGLES, 0, t.m.n); };
+    const male = t => { const s = t.stoff; gl.bindVertexArray(t.m.v); P.teil.set({uM: t.M, uM3: t.M, uF: t.farbe || s.f, uMe: s.me, uRa: s.ra, uMus: s.mus || 0, uGlut: t.glut || [0, 0, 0], uAl: t.al == null ? 1 : t.al, uFade: t.fade == null ? 1 : t.fade, uSch: +t.schnitt || 0, uWahl: t.wahl || 0, uLauf: t.lauf || 0, uBl: t.hell || 0, uTief: t.tief || 0, uSeite: t.nurVorn ? 1 : 0}); if (t.glas && (s.mus === 11 || s.mus === 8)) { for (const q of [-1, 1]) { P.teil.set({uSeite: q}); los(t.m); } P.teil.set({uSeite: 0}); return; } los(t.m); };
     const streu = (L, m) => { gl.bindVertexArray(fu.v); gl.bindBuffer(gl.ARRAY_BUFFER, fu.b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(L), gl.DYNAMIC_DRAW); P.funke.set({uVP: S.vp, uM: sz.funkenM || M.ein(), uPx: (o.h || cv.height) / S.tan / 2, uGr: m || 220, uLi: [0, 1].map(i => { const q = i ? S.u : S.r; return q ? q[0] * LICHT[0] + q[1] * LICHT[1] + q[2] * LICHT[2] : 0; })}); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); if (sz.hell) gl.blendFunc(gl.ONE, gl.ONE); gl.drawArrays(gl.POINTS, 0, L.length / 8); };
     if (sz.fern) { gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); if (sz.sterne && sz.sterne.length) streu(sz.sterne, 1400); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE); for (const t of sz.fern) if (t.da !== false) male(t); gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); }
     for (const t of T) if (!t.glas) male(t);
@@ -195,7 +206,7 @@ window.MotorBild = function (cv) {
   function nummern(sz) {
     const w = Math.max(1, Math.round(S.W / 2)), h = Math.max(1, Math.round(S.H / 2)); if (ng[0] !== w || ng[1] !== h) { ng = [w, h]; gl.bindTexture(gl.TEXTURE_2D, nt); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.bindRenderbuffer(gl.RENDERBUFFER, nd); gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT24, w, h); gl.bindFramebuffer(gl.FRAMEBUFFER, nf); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, nt, 0); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, nd); }
     gl.bindFramebuffer(gl.FRAMEBUFFER, nf); gl.viewport(0, 0, w, h); gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.disable(gl.BLEND); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); P.nummer.set({uVP: S.vp}); const L = sz.teile.filter(t => t.da !== false && !t.glas && !(t.fade < .5) && t.name);
-    L.forEach((t, i) => { gl.bindVertexArray(t.m.v); P.nummer.set({uM: t.M, uId: [(i + 1) / 255, 0, 0, 1]}); gl.drawArrays(gl.TRIANGLES, 0, t.m.n); }); return L;
+    L.forEach((t, i) => { gl.bindVertexArray(t.m.v); P.nummer.set({uM: t.M, uId: [(i + 1) / 255, 0, 0, 1]}); los(t.m); }); return L;
   }
   // Welche Punkte sieht man wirklich? L: [{p: [x, y, z], namen: [...]}]
   function sicht(sz, PL) {
@@ -208,7 +219,7 @@ window.MotorBild = function (cv) {
   }
   // kleines Bild für die Leiste
   function bildchen(sz, px, ziel, gier, nick, dist) { const w = Math.min(px, cv.width, cv.height), c = document.createElement('canvas'); c.width = c.height = w; kamera(ziel, gier, nick, dist, .5, 0, 0, 1); zeichne(sz, {w, h: w, ohneBoden: true}); c.getContext('2d').drawImage(cv, 0, cv.height - w, w, w, 0, 0, w, w); return c; }
-  return {gl, S, karte, netz, erneuern, groesse, kamera, aufBild, zeichne, treffer, sicht, bildchen};
+  return {gl, S, karte, netz, haut, erneuern, groesse, kamera, aufBild, zeichne, treffer, sicht, bildchen};
 };
 window.MotorForm = {M, PI, len, eins, kreuz, kanten, versetzt, kreis, bogen, rund, dreiecke, richtung, flaeche, zug, deckel, dreh, walze, rohr, setze, samt, schraube, zahnrad};
 })();
