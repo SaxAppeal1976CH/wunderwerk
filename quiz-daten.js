@@ -139,5 +139,15 @@ window.QUIZ = [
 ['mikrowelt', 'Welches Tier überlebte ungeschützt im Weltall?', 'Das Bärtierchen', '2007 flogen einige mit einer Rakete mit. Die meisten überlebten das Vakuum.', ['Die Ameise', 'Der Regenwurm']],
 ['mikrowelt', 'Wo wurde das Mikroskop erfunden, das einzelne Atome zeigt?', 'In Rüschlikon bei Zürich', 'Gerd Binnig und Heinrich Rohrer bauten es 1981. Dafür gab es den Nobelpreis.', ['In New York', 'In Tokio']],
 ['mikrowelt', 'Warum schwimmt Eis auf dem Wasser?', 'Im Eis stehen die Teilchen weiter auseinander', 'Beim Gefrieren ordnen sie sich zu einem Gitter mit Löchern. Darum ist Eis leichter.', ['Im Eis ist immer Luft', 'Kaltes ist immer leichter']],
-['mikrowelt', 'Wie viele neue rote Blutzellen baut dein Körper pro Sekunde?', 'Rund zwei Millionen', 'Jede lebt rund 120 Tage. Dann wird sie abgebaut und ersetzt.', ['Rund 200', 'Rund 20 000']]
+['mikrowelt', 'Wie viele neue rote Blutzellen baut dein Körper pro Sekunde?', 'Rund zwei Millionen', 'Jede lebt rund 120 Tage. Dann wird sie abgebaut und ersetzt.', ['Rund 200', 'Rund 20 000']],
+['urzeit', 'Wann starben die grossen Dinosaurier aus?', 'Vor 66 Millionen Jahren', 'Ein Asteroid von rund zehn Kilometern traf die Erde. Danach war es lange dunkel und kalt.', ['Vor 6 Millionen Jahren', 'Vor 660 Millionen Jahren']],
+['urzeit', 'Wer ist ein Dinosaurier von heute?', 'Die Taube', 'Vögel stammen von kleinen Raubsauriern ab. Sie sind die einzigen, die überlebt haben.', ['Das Krokodil', 'Die Schildkröte']],
+['urzeit', 'Wer von diesen dreien war kein Dinosaurier?', 'Dimetrodon', 'Er lebte lange vor ihnen und ist näher mit uns Säugetieren verwandt.', ['Triceratops', 'Velociraptor']],
+['urzeit', 'Wie gross war der echte Velociraptor?', 'Etwa wie ein Truthahn', 'Im Film ist er viel grösser. Der echte trug Federn und reichte dir bis zur Hüfte.', ['Etwa wie ein Pferd', 'Etwa wie ein Elefant']],
+['urzeit', 'Wo in der Schweiz gräbt man den Plateosaurus aus?', 'In Frick im Aargau', 'In der Tongrube liegen Knochen, die rund 210 Millionen Jahre alt sind.', ['In Zermatt im Wallis', 'In Lugano im Tessin']],
+['urzeit', 'Wozu hatte der Stegosaurus Stacheln am Schwanz?', 'Zum Verteidigen', 'Man fand den Wirbel eines Raubsauriers mit einem Loch, in das genau so ein Stachel passt.', ['Zum Graben', 'Zum Schwimmen']],
+['urzeit', 'Was half den Insekten der Kohlezeit vermutlich, so gross zu werden?', 'Mehr Sauerstoff in der Luft', 'Insekten atmen durch feine Röhren. Mit mehr Sauerstoff reicht die Luft weiter in den Körper.', ['Viel kälteres Wetter', 'Mehr Salz im Meer']],
+['urzeit', 'Die Erdgeschichte als ein Tag: Wann kommt der Mensch?', 'Sechs Sekunden vor Mitternacht', 'Uns gibt es seit rund 300 000 Jahren, die Erde seit 4,5 Milliarden.', ['Um zwölf Uhr mittags', 'Um sechs Uhr abends']],
+['urzeit', 'Wie kamen junge Ichthyosaurier zur Welt?', 'Lebend und im Wasser', 'Man kennt versteinerte Mütter mit Jungen im Bauch. An Land konnten sie nicht mehr.', ['Aus Eiern am Strand', 'Aus Eiern im Seegras']],
+['urzeit', 'Welches Massensterben war das schlimmste?', 'Das am Ende des Perms', 'Vor 252 Millionen Jahren starben im Meer rund neun von zehn Arten. Schuld waren riesige Vulkane.', ['Das am Ende der Kreide', 'Das am Ende der Trias']]
 ];

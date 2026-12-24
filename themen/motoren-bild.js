@@ -126,9 +126,9 @@ void main(){
  else if(uMus==19){ vec3 g=vec3(0.); for(int i=0;i<2;i++){ vec3 p=vL*(i==0?.15:.40)+float(i)*7.3; float e=.5,a=abs(2.*rau(p)-1.); g+=vec3(abs(2.*rau(p+vec3(e,0,0))-1.)-a,abs(2.*rau(p+vec3(0,e,0))-1.)-a,abs(2.*rau(p+vec3(0,0,e))-1.)-a)*(i==0?.60:.30); } n=normalize(n-g); F*=.82+.26*rau(vL*.07); }
  // 21 Tierhaut: uF Grundfarbe, uGlut Zeichnung, vR Ruhelage und Malwert, uLauf 0 glatt, 1 Schuppen, 2 Fell oder Federn, uTief Grösse
  else if(uMus==21){ gz=vec3(0.); vec3 q=vR.xyz; float m=smoothstep(.34,.66,vR.w+(rau(q*.17)-.5)*.42+(rau(q*.55+9.)-.5)*.16),b=smoothstep(.40,.02,vT.y); F=mix(uF,uGlut,m); F=mix(F,F*.72+vec3(.20,.165,.115),b*.72); F*=.80+.40*rau(q*.075+3.); float he=0.,kr=0.;
-  if(uLauf>1.5){ vec3 w=vec3(q.x*.10,q.y*.62,q.z*.62)/uTief; float fw=smoothstep(1.1,.35,length(fwidth(w))); float a=rau(w+rau(q*.09)*2.),d=rau(w*2.3+5.); he=(a*.7+d*.3)*1.5*uTief; kr=fw; F*=mix(1.,.62+.76*(a*.65+d*.35),fw); }
+  if(uLauf>1.5){ vec3 w=vec3(q.x*.10,q.y*.62,q.z*.62)/uTief; float fw=smoothstep(1.1,.35,length(fwidth(w))); float a=rau(w+rau(q*.09)*2.),d=rau(w*2.3+5.); he=(a*.7+d*.3)*.55*uTief; kr=fw; F*=mix(1.,.62+.76*(a*.65+d*.35),fw); }
   else if(uLauf>.5){ vec3 w=q/uTief; float fw=smoothstep(.75,.22,length(fwidth(w))),z=zellen(w); z=smoothstep(.02,.50,z); he=z*.25*uTief; kr=fw; F*=mix(1.,.74+.32*z,fw); ra=mix(ra,ra+.10*(1.-z),fw); }
-  else { he=rau(q*.5)*.5; kr=.6; }
+  else { he=rau(q*.35)*.10; kr=.6; }
   vec3 p1=dFdx(vW),p2=dFdy(vW),r1=cross(p2,n),r2=cross(n,p1); float de=dot(p1,r1); vec3 gr=sign(de)*(dFdx(he)*r1+dFdy(he)*r2); n=normalize(abs(de)*n-kr*gr+n*1e-7); }
  float gl=0.; if(uMus==11) gl=1.;
  if(uMus==8){ float k=dot(n,v); if(k<.25) n=normalize(n+v*(.25-k)); } if(dot(vN,v)<0.) n=-n; { float q=dot(n,v); if(q<.01) n=normalize(n+v*(.01-q)); } float nv=max(dot(n,v),.02); vec3 f0=mix(vec3(.045),F,me),r=normalize(reflect(-v,n)+(vW-uMi)*.0040/(1.+length(vW-uMi)/110.)); float an=1.; if(me>.5&&!schnitt&&abs(vNL.z)>.97&&uMus!=3){ vec3 q=mat3(uM3)*vec3(vL.xy,0.); float l=length(q); q/=l+.001; float w=abs(dot(q,normalize(vec3(uLicht.x,uLicht.y,uLicht.z)))); an=mix(.8,.34+1.25*w*w*w,smoothstep(3.,14.,l)); an*=.94+.12*rau(vec3(l*2.6,1.,2.)); }
