@@ -1,0 +1,25 @@
+/* Wissen · 3D-Druck (baut auf schau.css auf) */
+#vorhang .welle{background:radial-gradient(circle at 34% 28%,#fff,#a9f3ee 28%,#1f9aa4 60%,#04262c);box-shadow:0 0 60px rgba(80,230,225,.45)}
+
+body[data-modus=werkstatt]:not(.wechsel):not(.laden) #all{opacity:1;pointer-events:auto;cursor:grab;touch-action:none}
+body[data-modus=werkstatt] :is(#linien,#marken){display:none}
+body[data-modus=werkstatt] [data-a=tour]{display:grid}
+#ahud,#apins{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;transition:opacity .35s}
+body.wechsel #ahud,body.laden #ahud{opacity:0}
+body[data-modus=werkstatt] #leiste button{width:auto;min-width:clamp(92px,7vw,136px);padding:15px 14px 18px}
+body[data-modus=werkstatt] #leiste .stell{border-color:rgba(255,194,74,.55)}body[data-modus=werkstatt] #leiste .stell b{color:#ffc24a}
+
+.wfeld{margin:12px 0}.wfeld>span{display:block;margin-bottom:5px;color:#b9ccd4;font-size:.92em}.wfeld>div{display:flex;gap:8px}
+.wfeld button{min-height:46px;border-radius:14px;color:var(--text);background:rgba(255,255,255,.05);border:1.5px solid rgba(111,227,255,.32);font:600 17px/1.15 Barlow,sans-serif}
+.wfeld .feld{flex:1;display:flex;align-items:center;gap:10px;padding:0 14px;text-align:left}.wfeld .feld i{width:18px;height:18px;border-radius:50%;flex:none;box-shadow:0 0 0 1.5px rgba(255,255,255,.35)}
+.wfeld .weiter{padding:0 15px;color:#04202c;background:#6fe3ff;border-color:#6fe3ff}.wfeld .stern{width:50px;font-size:23px;color:#ffc24a;border-color:rgba(255,194,74,.5)}.wfeld .stern.an{background:rgba(255,194,74,.16)}
+.wzahl{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:8px;margin:16px 0 6px}.wzahl span{padding:10px 12px;border-radius:14px;background:rgba(111,227,255,.08);color:#b9ccd4;font-size:.86em}.wzahl b{display:block;color:#fff;font-size:1.3em;line-height:1.2;font-variant-numeric:tabular-nums}
+.dbalken{list-style:none;margin:10px 0;padding:0;display:grid;gap:5px}.dbalken div{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:5px 0}.dbalken b{font-variant-numeric:tabular-nums}.dbalken i{grid-column:1/3;height:8px;width:max(3px,var(--w));border-radius:2px 4px 4px 2px;background:var(--f)}
+.wpruef{list-style:none;margin:8px 0;padding:0;display:grid;gap:7px}.wpruef li{position:relative;padding-left:28px}.wpruef li::before{position:absolute;left:0;top:.05em;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font:700 13px/1 Barlow,sans-serif}
+.wpruef .gut::before{content:'✓';background:#1c8a5a;color:#fff}.wpruef .acht::before{content:'!';background:#ffc24a;color:#2a1a00}
+#tafel h3{margin-top:20px}.kacheln b{hyphens:manual;-webkit-hyphens:manual}
+@media (max-width:640px){body[data-modus=werkstatt] #leiste{gap:4px;padding:0 6px}body[data-modus=werkstatt] #zeit{bottom:calc(var(--rand) + 70px)}body[data-modus=werkstatt] #leiste button{flex:1 1 auto;min-width:0;padding:10px 3px 13px;font-size:12.5px;line-height:1.1}}
+@media (max-height:560px) and (orientation:landscape){body[data-modus=werkstatt] #leiste button{padding:9px 7px 11px;min-width:0}}
+@media (min-width:1000px) and (min-height:1000px){.wfeld button{min-height:60px;font-size:21px}.wfeld .stern{width:64px;font-size:28px}}
+@media (min-width:641px) and (orientation:portrait){body[data-modus=werkstatt] #zeit::before{bottom:calc(-1*var(--rand) - 160px);height:430px}#leiste{z-index:21}}
+.nleg{list-style:none;display:flex;flex-wrap:wrap;gap:8px 16px;margin:8px 0 14px;padding:0}.nleg li{display:flex;align-items:center;gap:7px;color:#c7dce4}.nleg i{width:12px;height:12px;border-radius:3px;flex:none}

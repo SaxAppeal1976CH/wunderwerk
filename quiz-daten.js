@@ -179,5 +179,15 @@ window.QUIZ = [
 ['laender', 'Womit stellt man bei Big Ben die Uhr ganz fein ein?', 'Mit alten Pennys auf dem Pendel', 'Ein Penny mehr, und die Uhr geht 0,4 Sekunden am Tag schneller.', ['Mit einem Magneten', 'Mit warmer Luft']],
 ['laender', 'Kann man die Chinesische Mauer vom Mond aus sehen?', 'Nein, sie ist viel zu schmal', 'Lang ist sie zwar sehr, aber nur ein paar Meter breit.', ['Ja, ganz deutlich', 'Ja, aber nur nachts']],
 ['laender', 'Wie warm wird der Fels im tiefsten Teil des Gotthard-Basistunnels?', 'Bis 50 Grad', 'Darüber liegen bis 2300 Meter Berg. Ohne Kühlung könnte dort niemand arbeiten.', ['Rund 5 Grad', 'Über 200 Grad']],
-['laender', 'Warum hält ein Bogen aus Stein mehr als ein Balken aus Stein?', 'Die Steine drücken nur aufeinander', 'Stein mag Druck, aber keinen Zug. Ein Balken wird unten gezogen und bricht.', ['Ein Bogen ist leichter', 'Im Bogen steckt immer Eisen']]
+['laender', 'Warum hält ein Bogen aus Stein mehr als ein Balken aus Stein?', 'Die Steine drücken nur aufeinander', 'Stein mag Druck, aber keinen Zug. Ein Balken wird unten gezogen und bricht.', ['Ein Bogen ist leichter', 'Im Bogen steckt immer Eisen']],
+['druck', 'Warum braucht ein 3D-Druck an manchen Stellen Stützen?', 'Weil man nicht in die Luft drucken kann', 'Jede Schicht braucht etwas unter sich. Bis etwa 45 Grad geht es ohne.', ['Damit der Druck schneller geht', 'Damit die Farbe besser hält']],
+['druck', 'Wie dick ist eine Schicht bei einem Faden-Drucker meistens?', '0,2 Millimeter', 'Das ist etwa so dick wie zwei Blatt Papier.', ['2 Millimeter', '0,002 Millimeter']],
+['druck', 'Wie lang ist der Faden auf einer Spule mit einem Kilo PLA?', 'Rund 335 Meter', 'Er ist nur 1,75 Millimeter dick. Das ist fast eine Runde auf der 400-Meter-Bahn.', ['Rund 30 Meter', 'Rund 5 Kilometer']],
+['druck', 'Wie sieht ein gedrucktes Teil innen meistens aus?', 'Wie ein Gitter, fast leer', 'Beim Biegen zählt vor allem die Wand aussen. So spart man Zeit und Material.', ['Ganz voll', 'Mit Wasser gefüllt']],
+['druck', 'Was macht flüssiges Harz im Harzdrucker fest?', 'Licht', 'Das Licht verknüpft kurze Moleküle zu einem festen Netz.', ['Kälte', 'Strom']],
+['druck', 'Ein Haken aus dem Drucker soll viel tragen. Wie druckt man ihn?', 'Liegend', 'Zwischen den Schichten hält der Kunststoff viel weniger als entlang der Bahnen.', ['Stehend', 'Das ist egal']],
+['druck', 'Was ist beim Drucken mit Kunststoffpulver besonders praktisch?', 'Das Pulver stützt das Teil von selbst', 'Darum gelingen auch Ketten und Gelenke, die ineinander stecken.', ['Es braucht keine Wärme', 'Das Teil kommt bunt heraus']],
+['druck', 'Warum gibt es noch keine gedruckten Herzen zum Einsetzen?', 'Dickes Gewebe braucht überall feine Adern', 'Ohne Adern kommt der Sauerstoff nur etwa 0,1 bis 0,2 Millimeter weit.', ['Das Herz wäre zu schwer', 'Es gibt keine rote Farbe dafür']],
+['druck', 'Wann wurde das erste Patent für einen 3D-Drucker erteilt?', '1986', 'Chuck Hull liess in den USA sein Verfahren mit Harz und Licht schützen.', ['1926', '2009']],
+['druck', 'Tausende gleiche Plastiklöffel: Was ist günstiger?', 'Giessen in einer Form', 'Die Form ist teuer, aber ihr Preis verteilt sich auf alle Stücke. Einzelstücke druckt man besser.', ['Drucken', 'Beides kostet genau gleich viel']]
 ];
