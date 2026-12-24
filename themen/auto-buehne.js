@@ -45,7 +45,7 @@ let altT = ['', '', '']; const texte = (g, k, w) => { const h = w.map(([a, b]) =
 const quad = (L, x0, x1, z0, z1, y) => { for (const [x, z] of [[x0, z0], [x1, z0], [x1, z1], [x0, z0], [x1, z1], [x0, z1]]) L.push(x, y, z, 0, 1, 0, 0, 0); return L; }, LICHT = {glas: false, al: 1, ohneSchatten: true};
 // ein Auto zu wenigen festen Netzen verschmelzen, damit viele davon ins Bild passen
 function guss(B, id, o = {}) { const L = [], teil = (n, m, s, x = {}) => { const t = {m, s: typeof s === 'string' ? STOFF[s] : s, L: M.ein(), ...x}; if (!x.nurSchnitt) L.push(t); return t; }; window.AutoForm.baue(teil, id, {grob: true, farbe: LACK0, ...o}); const G = new Map(); for (const t of L) { const k = JSON.stringify([t.s === LACK0 ? 'lack' : t.s, t.lampe, t.rueck]); if (!G.has(k)) G.set(k, {s: t.s, lack: t.s === LACK0, lampe: t.lampe, rueck: t.rueck, m: []}); G.get(k).m.push(setze(t.m, t.L)); } return [...G.values()].map(g => ({...g, m: B.netz(samt(...g.m))})); }
-const LACK0 = window.AutoForm.lack(.4, .4, .42);
+const LACK0 = window.AutoForm ? window.AutoForm.lack(.4, .4, .42) : null;
 const wagen = (b, G, farbe) => { const T2 = G.map(g => { const t = b.teil('auto', g.m, g.lack ? {...LACK0, ...farbe} : g.s, {lampe: g.lampe, rueck: g.rueck}); t.fade = 1; t.wahl = 0; if (g.lampe) t.glut = [.55, .60, .66]; return t; }); return {T: T2, stelle(W, brems) { for (const t of T2) { t.M = W; if (t.rueck) t.glut = brems ? [2.4, .08, .04] : [.40, .02, .012]; } }, zeig(q) { for (const t of T2) t.da = q; }}; };
 window.AutoBuehne = {an, aus, leer, mass, schild, kamera, passe, pins, pinSetzen, tourAn, tourHalt, tourSchritt, leiste, texte, quad, LICHT, guss, wagen, wink, klick: f => KL.push(f), get tour() { return T; }, get aktiv() { return AK; }};
 void mix;

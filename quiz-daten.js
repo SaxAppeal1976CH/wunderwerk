@@ -109,5 +109,15 @@ window.QUIZ = [
 ['musik', 'Was macht der Sand auf einer klingenden Metallplatte?', 'Er sammelt sich, wo sie still steht', 'So entstehen Muster. Ernst Chladni zeigte das 1787.', ['Er schmilzt', 'Er sammelt sich, wo sie am stärksten wackelt']],
 ['musik', 'Wo in der Schweiz wurde die Spieldose erfunden?', 'In Genf', 'Der Uhrmacher Antoine Favre baute sie 1796.', ['In Appenzell', 'In Lugano']],
 ['musik', 'Wie macht ein Kopfhörer den Lärm im Flugzeug leiser?', 'Er spielt die umgekehrte Welle dazu', 'Trifft ein Berg auf ein gleich tiefes Tal, bleibt fast nichts übrig.', ['Er saugt die Luft ab', 'Er spielt einfach lauter']],
-['musik', 'Was wächst im Ohr nicht mehr nach?', 'Die Haarzellen', 'Darum lohnt sich Gehörschutz bei lauter Musik.', ['Das Ohrläppchen', 'Das Ohrenschmalz']]
+['musik', 'Was wächst im Ohr nicht mehr nach?', 'Die Haarzellen', 'Darum lohnt sich Gehörschutz bei lauter Musik.', ['Das Ohrläppchen', 'Das Ohrenschmalz']],
+['strom', 'Was fliesst, wenn Strom fliesst?', 'Elektronen', 'Diese winzigen Teilchen sitzen im Metall nicht fest. Man kann sie alle in die gleiche Richtung schieben.', ['Winzige Funken', 'Unsichtbares Wasser']],
+['strom', 'Wie schnell wandern die Elektronen in einem dicken Kupferdraht?', 'Wenige Zentimeter pro Stunde', 'Die Lampe leuchtet trotzdem sofort, weil der Draht schon voller Elektronen ist.', ['300 Meter pro Sekunde', 'So schnell wie das Licht']],
+['strom', 'Was geschieht, wenn ein Magnet sich in einer Spule bewegt?', 'Es entsteht Strom', 'Michael Faraday entdeckte das 1831. So arbeitet fast jedes Kraftwerk.', ['Die Spule schmilzt', 'Der Magnet wird leichter']],
+['strom', 'Woraus macht die Schweiz am meisten Strom?', 'Aus Wasser', 'Mehr als die Hälfte kommt aus Flüssen und Stauseen.', ['Aus Wind', 'Aus Kohle']],
+['strom', 'Warum haben die grossen Stromleitungen so viel Spannung?', 'Damit unterwegs wenig verloren geht', 'Hohe Spannung heisst: Es genügt wenig Strom. Und wenig Strom macht den Draht kaum warm.', ['Damit der Strom schneller ankommt', 'Damit keine Vögel darauf sitzen']],
+['strom', 'Mit wie viel Hertz schwingt das Stromnetz in Europa?', '50 Hertz', 'Der Strom geht 50-mal pro Sekunde hin und her. Sinkt die Zahl, fehlt Strom.', ['5 Hertz', '500 Hertz']],
+['strom', 'Was rettet dich, wenn Strom durch deinen Körper fliesst?', 'Der FI-Schutzschalter', 'Er merkt, wenn ein wenig Strom fehlt, und trennt sofort. Die Sicherung schützt nur den Draht.', ['Die Sicherung', 'Der Stromzähler']],
+['strom', 'Was wird aus dem Strom in einer alten Glühlampe?', 'Fast alles wird Wärme', 'Nur rund 5 von 100 Teilen werden Licht. Eine LED braucht für das gleiche Licht rund ein Achtel.', ['Fast alles wird Licht', 'Halb Licht, halb Ton']],
+['strom', 'Du siehst einen Blitz und zählst sechs Sekunden bis zum Donner. Wie weit weg ist er?', 'Rund 2 Kilometer', 'Der Schall braucht für einen Kilometer rund drei Sekunden.', ['Rund 200 Meter', 'Rund 20 Kilometer']],
+['strom', 'Wie speichert ein Stausee mit Pumpen den Strom?', 'Er pumpt Wasser den Berg hinauf', 'Wird Strom gebraucht, fällt es wieder hinunter und dreht die Turbine.', ['In riesigen Akkus am Seegrund', 'Er lädt das Wasser elektrisch auf']]
 ];
