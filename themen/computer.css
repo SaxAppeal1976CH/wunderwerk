@@ -1,0 +1,23 @@
+/* Wissen · Computer & Internet: die Weltkugel mit Kabeln, Städten und Reglern (baut auf schau.css auf) */
+#vorhang .welle{background:radial-gradient(circle at 34% 28%,#fff,#b8f3ff 30%,#2fb4e8 62%,#04263a);box-shadow:0 0 60px rgba(90,210,255,.45)}
+body[data-modus=netz]:not(.wechsel):not(.laden) #all{opacity:1;pointer-events:auto;cursor:grab;touch-action:none}
+body[data-modus=netz] :is(#linien,#marken){display:none}
+body[data-modus=netz] [data-a=tour]{display:grid}
+#ahud,#apins{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;transition:opacity .35s}#apins{z-index:4}body[data-modus=netz] #ahud{z-index:21}
+body.wechsel :is(#ahud,#apins),body.laden :is(#ahud,#apins){opacity:0}
+#apins button{position:absolute;left:0;top:0;display:flex;align-items:center;gap:8px;padding:6px 13px;border-radius:99px;color:var(--text);background:rgba(4,18,30,.80);border:1.5px solid rgba(111,227,255,.42);font:600 15px/1.1 Barlow,sans-serif;white-space:nowrap;transition:opacity .25s,border-color .25s,background .25s}
+#apins i{width:10px;height:10px;border-radius:50%;flex:none}#apins em{font-style:normal;font-weight:500;color:#b9ccd4;font-variant-numeric:tabular-nums}#apins em:empty{display:none}
+#apins button.an{border-color:#ffc24a;background:rgba(40,26,6,.90)}
+body[data-modus=netz] #leiste button{width:auto;min-width:clamp(92px,7vw,136px);padding:15px 14px 18px}
+body[data-modus=netz] #leiste button.an b{color:var(--tf);font-weight:600}
+body[data-modus=netz] #leiste .stell{border-color:rgba(255,194,74,.55)}body[data-modus=netz] #leiste .stell b{color:#ffc24a}
+.nleg{list-style:none;display:flex;flex-wrap:wrap;gap:8px 16px;margin:8px 0 14px;padding:0}.nleg li{display:flex;align-items:center;gap:7px;color:#c7dce4}.nleg i{width:12px;height:12px;border-radius:3px;flex:none}.nleg .strich{height:3px;width:16px;background:#eaf6fa;border-radius:2px}
+.nwert{display:flex;align-items:center;gap:10px;margin:4px 0 12px}.nwert i{width:14px;height:14px;border-radius:50%;flex:none}.nwert b{font:600 26px/1.1 Barlow,sans-serif;font-variant-numeric:tabular-nums}
+.wahlreihe .pille{flex:1}#tafel .pille.voll.leise{background:rgba(255,255,255,.05);color:var(--text);border:1px solid rgba(111,227,255,.42);box-shadow:none}
+.feld{display:grid;grid-template-columns:50px 1fr 50px;gap:10px;align-items:center;padding:10px;margin:0 0 10px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid color-mix(in srgb,var(--f) 45%,transparent)}
+.feld .rund{width:50px;height:50px;font:600 28px/1 Barlow,sans-serif}.feld div{text-align:center;min-width:0}.feld b{display:block;font:600 19px/1.2 Barlow,sans-serif}
+#tafel h3{margin-top:20px}
+@media (max-width:640px){#ahud{z-index:21}#apins button{font-size:12.500px;padding:5px 9px;gap:5px}#apins i{width:8px;height:8px}body[data-modus=netz] #leiste{gap:4px;padding:0 6px}body[data-modus=netz] #leiste button{flex:1 1 auto;min-width:0;padding:10px 3px 13px;font-size:12.500px;line-height:1.1}}
+@media (max-height:560px) and (orientation:landscape){#apins button{font-size:12.500px;padding:3px 9px}body[data-modus=netz] #leiste button{padding:9px 7px 11px;min-width:0}}
+@media (min-width:1000px) and (min-height:1000px){#apins button{font-size:20px;padding:8px 16px}.feld b{font-size:26px}.feld{grid-template-columns:64px 1fr 64px}.feld .rund{width:64px;height:64px}.nleg li{font-size:19px}}
+@media (min-width:641px) and (orientation:portrait){body[data-modus=netz] #zeit::before{bottom:calc(-1*var(--rand) - 160px);height:430px}#leiste{z-index:21}}

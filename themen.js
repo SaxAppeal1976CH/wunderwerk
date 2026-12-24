@@ -1,4 +1,4 @@
-// Themen im Ring. hin = fertig und offen, ohne hin = kommt noch. z = drei Zahlen neben dem Hologramm.
+// Themen im Ring. hin = fertig und offen, ohne hin = kommt noch. k = kurzer Name im Ring. z = drei Zahlen neben dem Hologramm.
 window.THEMEN = [
   {id: 'koerper', n: 'Körper', b: 'herz', hin: 'themen/koerper.html', s: 'Schau hinein: Organe, Muskeln, Knochen und Nerven.', z: [['86 Milliarden', 'Nervenzellen im Gehirn'], ['100 000', 'Herzschläge am Tag'], ['206', 'Knochen']]},
   {id: 'sonnensystem', n: 'Sonnensystem', b: 'planet', hin: 'themen/sonnensystem.html', s: 'Planeten, Mond und Milchstrasse. Und der Himmel an deinem Geburtstag.', z: [['8 Minuten', 'braucht das Licht von der Sonne zu uns'], ['150 Mio. km', 'sind es bis zur Sonne'], ['8', 'Planeten']]},
@@ -7,7 +7,7 @@ window.THEMEN = [
   {id: 'fliegen', n: 'Fliegen', b: 'jet', hin: 'themen/fliegen.html', s: 'Flugzeug, Helikopter, Drohne und Cockpit.', z: [['900 km/h', 'schnell fliegt ein Verkehrsflugzeug'], ['11 km', 'hoch über dem Boden'], ['1903', 'erster Motorflug']]},
   {id: 'rennauto', n: 'Automobil', b: 'auto', hin: 'themen/rennauto.html', s: 'Vom ersten Benz bis zum Hypercar, dazu Stau und Rennstrecke.', z: [['0,68 PS', 'hatte das erste Auto von 1886'], ['503 km/h', 'fuhr 2026 das schnellste Serienauto'], ['22 Autos', 'im Kreis genügen für einen Stau']]},
   {id: 'strom', n: 'Strom & Energie', b: 'wind', hin: 'themen/strom.html', s: 'Vom Blitz bis zur Steckdose. Und halte selber das Netz im Takt.', z: [['230 Volt', 'an der Steckdose'], ['50-mal', 'pro Sekunde schwingt der Strom'], ['1800', 'erste Batterie']]},
-  {id: 'computer', n: 'Computer', b: 'chip', s: 'Chips, Programme und das Internet.', z: [['0 und 1', 'mehr kennt ein Computer nicht'], ['Milliarden', 'Schalter auf einem Chip'], ['1941', 'der Rechner Z3']]},
+  {id: 'computer', n: 'Computer & Internet', k: 'Computer', b: 'chip', hin: 'themen/computer.html', s: 'Schick eine Nachricht um die Welt. Und schau in den Chip, bis zum einzelnen Schalter.', z: [['0 und 1', 'mehr kennt ein Computer nicht'], ['Milliarden', 'Schalter auf einem Chip'], ['1941', 'der Rechner Z3']]},
   {id: 'mikrowelt', n: 'Mikrowelt', b: 'virus', s: 'Zellen, Viren und Atome.', z: [['0,0001 mm', 'gross ist ein Grippevirus'], ['500 000', 'Atome passen in eine Haarbreite'], ['0,07 mm', 'dick ist ein Haar']]},
   {id: 'licht', n: 'Licht & Farben', b: 'prisma', s: 'Regenbogen, Linsen und Spiegel.', z: [['300 000 km/s', 'schnell ist das Licht'], ['1,3 Sekunden', 'braucht es vom Mond zu uns'], ['3 Farben', 'mischt unser Auge']]},
   {id: 'musik', n: 'Musik & Klang', b: 'kopfhoerer', hin: 'themen/musik.html', s: 'Spiel Instrumente, bau eine Band und sieh den Klang.', z: [['343 m/s', 'schnell ist der Schall'], ['440 Hz', 'hat der Kammerton A'], ['1877', 'erste Tonaufnahme zum Abspielen']]},

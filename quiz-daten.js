@@ -119,5 +119,15 @@ window.QUIZ = [
 ['strom', 'Was rettet dich, wenn Strom durch deinen Körper fliesst?', 'Der FI-Schutzschalter', 'Er merkt, wenn ein wenig Strom fehlt, und trennt sofort. Die Sicherung schützt nur den Draht.', ['Die Sicherung', 'Der Stromzähler']],
 ['strom', 'Was wird aus dem Strom in einer alten Glühlampe?', 'Fast alles wird Wärme', 'Nur rund 5 von 100 Teilen werden Licht. Eine LED braucht für das gleiche Licht rund ein Achtel.', ['Fast alles wird Licht', 'Halb Licht, halb Ton']],
 ['strom', 'Du siehst einen Blitz und zählst sechs Sekunden bis zum Donner. Wie weit weg ist er?', 'Rund 2 Kilometer', 'Der Schall braucht für einen Kilometer rund drei Sekunden.', ['Rund 200 Meter', 'Rund 20 Kilometer']],
-['strom', 'Wie speichert ein Stausee mit Pumpen den Strom?', 'Er pumpt Wasser den Berg hinauf', 'Wird Strom gebraucht, fällt es wieder hinunter und dreht die Turbine.', ['In riesigen Akkus am Seegrund', 'Er lädt das Wasser elektrisch auf']]
+['strom', 'Wie speichert ein Stausee mit Pumpen den Strom?', 'Er pumpt Wasser den Berg hinauf', 'Wird Strom gebraucht, fällt es wieder hinunter und dreht die Turbine.', ['In riesigen Akkus am Seegrund', 'Er lädt das Wasser elektrisch auf']],
+['computer', 'Wie viele verschiedene Zeichen kennt ein Computer ganz im Innersten?', 'Nur zwei: 0 und 1', 'Strom aus oder Strom an. Alles andere wird daraus zusammengesetzt.', ['Zehn: 0 bis 9', '26: A bis Z']],
+['computer', 'Wie reisen die meisten Daten von Europa nach Amerika?', 'Durch Glasfasern am Meeresgrund', 'Als Lichtblitze, in rund 30 Tausendstelsekunden. Der Umweg über einen hohen Satelliten dauert viel länger.', ['Über Satelliten', 'Über Funkmasten auf Schiffen']],
+['computer', 'Ein Seekabel reisst. Was macht das Internet?', 'Die Pakete nehmen einen anderen Weg', 'Dafür ist es gebaut. Nur wo ein einziges Kabel hinführt, wie 2022 in Tonga, wird es still.', ['Es steht weltweit still', 'Es schaltet auf Telefon um']],
+['computer', 'Wie lautete 1969 die erste Nachricht im Vorläufer des Internets?', '«lo»', 'Es sollte «login» heissen. Nach zwei Buchstaben stürzte das System ab.', ['«Hallo Welt»', '«SOS»']],
+['computer', 'Wo wurde das World Wide Web erfunden?', 'Am CERN bei Genf', 'Tim Berners-Lee schlug es 1989 vor.', ['Bei Apple in Kalifornien', 'An der Universität Tokio']],
+['computer', 'Wie viele Transistoren hatte der erste Prozessor von Intel, 1971?', '2300', 'Ein grosser Chip von 2025 hat 184 Milliarden.', ['23', '23 Millionen']],
+['computer', 'Was macht die Computermaus mit der kleinen Lampe an der Unterseite?', 'Sie fotografiert den Tisch', 'Viele Bilder pro Sekunde. Aus den Unterschieden rechnet sie aus, wohin du fährst.', ['Sie wärmt die Hand', 'Sie zeigt nur, dass sie an ist']],
+['computer', 'Was ist ein Byte?', 'Acht Bits', 'Damit gibt es 256 Muster. Genug für einen Buchstaben.', ['Ein Bit mit Strom', 'Tausend Bits']],
+['computer', 'Welches Passwort ist am schwersten zu knacken?', 'Ein langes aus mehreren zufälligen Wörtern', 'Jedes Zeichen mehr vervielfacht die Möglichkeiten. Länge schlägt kompliziert.', ['Ein kurzes mit Ausrufezeichen', 'Der eigene Name mit Geburtsjahr']],
+['computer', 'Was vergisst der Arbeitsspeicher, wenn der Strom weg ist?', 'Alles', 'Er ist dafür sehr schnell. Zum Behalten gibt es die SSD oder die Festplatte.', ['Nichts', 'Nur die Bilder']]
 ];
