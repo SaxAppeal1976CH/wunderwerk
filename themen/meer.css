@@ -122,3 +122,5 @@ body.spricht .lat{opacity:0}
 .pfeile .pille{display:block;min-width:0;height:50px;line-height:48px;text-align:center;overflow:hidden;text-overflow:ellipsis}
 @media (orientation:portrait) and (min-width:1000px){#tafel{height:42vh}}
 @media (max-width:380px){.reiter{gap:0}.reiter button{padding:0 9px;font-size:14.5px}.pfeile .pille{font-size:14.5px}}
+/* Bedienung in zwei Zeilen: Verlauf bis ganz unten statt harter Kante über der Leiste */
+@media (min-width:641px) and (orientation:portrait),(min-width:641px) and (max-width:1000px) and (min-height:561px){#zeit::before{bottom:calc(-1*var(--rand) - 160px);height:470px}#leiste{z-index:21}}

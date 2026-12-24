@@ -159,5 +159,15 @@ window.QUIZ = [
 ['licht', 'Warum bleibt Licht in einer Glasfaser gefangen?', 'Es prallt am Rand immer wieder ab', 'Trifft es flach genug auf den Rand, kommt nichts hinaus. Das heisst Totalreflexion.', ['Die Faser ist innen schwarz', 'Ein Magnet hält es fest']],
 ['licht', 'Aus welchen Farben druckt eine Druckmaschine ein Foto?', 'Cyan, Magenta, Gelb und Schwarz', 'Feine Punkte in vier Farben. Erst aus Abstand wird daraus ein Bild.', ['Rot, Grün und Blau', 'Rot, Blau und Weiss']],
 ['licht', 'Woher kommt die nasse Stelle auf der heissen Strasse?', 'Du siehst ein Stück Himmel', 'Heisse Luft über dem Asphalt biegt das Licht nach oben. Es sieht aus wie ein Spiegel.', ['Vom Regen der Nacht', 'Vom schwitzenden Teer']],
-['licht', 'Welche Farbe hat ein sehr heisser Stern?', 'Bläulich', 'Je heisser etwas glüht, desto blauer wird es. Rote Sterne sind die kühleren.', ['Rot', 'Orange']]
+['licht', 'Welche Farbe hat ein sehr heisser Stern?', 'Bläulich', 'Je heisser etwas glüht, desto blauer wird es. Rote Sterne sind die kühleren.', ['Rot', 'Orange']],
+['tierwelt', 'Wer gewinnt ein Rennen über zehn Kilometer an einem warmen Tag?', 'Der Mensch', 'Der Gepard ist nach rund 500 Metern überhitzt. Wir kühlen uns mit Schweiss.', ['Der Gepard', 'Die Hauskatze']],
+['tierwelt', 'Was zeigt beim Hund am Hinterbein nach hinten?', 'Seine Ferse', 'Er geht auf den Zehen. Das Knie sitzt weiter oben und zeigt nach vorne.', ['Sein Knie', 'Sein Ellbogen']],
+['tierwelt', 'Warum bekommt eine Ente auf dem Eis keine Frostbeulen?', 'Warmes Blut heizt das kalte im Bein auf', 'Hin und zurück fliessen dicht nebeneinander. So bleibt die Wärme im Körper.', ['Ihre Füsse sind aus Horn', 'Sie steht nur ganz kurz']],
+['tierwelt', 'Wie erklärt eine Biene den anderen, wo Blumen sind?', 'Mit einem Tanz', 'Der Winkel zeigt die Richtung zur Sonne, die Dauer die Entfernung.', ['Mit einem Summton', 'Sie fliegt immer voraus']],
+['tierwelt', 'Warum sind Bienenwaben sechseckig?', 'So braucht es am wenigsten Wachs', 'Sechsecke füllen die Fläche ohne Lücken und haben wenig Wand.', ['Bienen haben sechs Beine', 'Runde Waben würden rollen']],
+['tierwelt', 'Wie hält sich ein Gecko an der Decke fest?', 'Mit sehr vielen feinen Haaren', 'Sie kommen der Wand so nahe, dass sich die Teilchen gegenseitig anziehen.', ['Mit Klebstoff', 'Mit Saugnäpfen']],
+['tierwelt', 'Wie oft schlägt das Herz eines Murmeltiers im Winterschlaf?', 'Rund 5-mal pro Minute', 'Im Sommer sind es über 100. So spart es Fett.', ['Rund 60-mal pro Minute', 'Gar nicht']],
+['tierwelt', 'Wie viele Halswirbel hat eine Giraffe?', 'Sieben, wie du', 'Jeder einzelne ist aber rund 25 Zentimeter lang.', ['Vierundzwanzig', 'Nur zwei']],
+['tierwelt', 'Warum läuft eine Spinne nicht in die eigene Falle?', 'Sie geht auf den trockenen Fäden', 'Nur die Spirale klebt. Die Speichen sind trocken.', ['Ihr Netz klebt nie', 'Sie hat Schuhe aus Wachs']],
+['tierwelt', 'Welches Tier war in der Schweiz ausgerottet und ist wieder da?', 'Der Steinbock', 'Seit 1911 lebt er wieder in unseren Bergen. Heute sind es über 15 000.', ['Das Murmeltier', 'Der Fuchs']]
 ];

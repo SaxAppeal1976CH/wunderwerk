@@ -60,7 +60,7 @@ MO.pelton = B => {
     return S;
   }
   const api = {V: null, ton: null};
-  return {T, nach, stell, api, N: 4, dauer: [5, 7, 5, 6], z: Z, orte: {schaufel: () => [20 - 78, 26 + 78, 20], rad: () => [20 + 44, 26 + 44, 9], welle: () => [20, 26, 34], generator: () => [20 - 74, 26 + 24, -262], duese: () => [-196, YS + 32, 20], nadel: () => [-128, YS, 8], strahl: () => [-50, YS, 8], gehaeuse: () => [20 + 118, 118, -40], teiler: () => [18, YS, 10]},
+  return {T, nach, stell, api, N: 4, dauer: [5, 7, 5, 6], z: Z, orte: {schaufel: () => [20 - 78, 26 + 78, 20], rad: () => [20 + 44, 26 + 44, 9], welle: () => [20, 26, 34], generator: () => [20 - 74, 26 + 24, -262], duese: () => [-196, YS + 32, 20], nadel: () => [-128, YS, 8], strahl: () => [-50, YS, 8], gehaeuse: () => [20 + 128, 104, 38], teiler: () => [18, YS, 10]},
     weg() { Z.hand = false; }, tu(k, v) { greif(api, Z); if (k === 'd') Z.d = +v; }, satz: () => `Die Düse ist zu <b>${Math.round(Z.d * 100)} %</b> offen. ${Z.d < .3 ? 'Ein dünner Strahl, wenig Strom.' : Z.d < .8 ? 'Das Rad dreht gleich schnell, zieht aber kräftiger.' : 'Voller Strahl, volle Leistung.'}`,
     mitte: [-10, 14, -110], groesse: [440, 300, 360], radius: 330, boden: -134, blick: [-.66, .17], schnitt: 'offen', innen: {g: [440, 300, 360], m: [-10, 14, -110]}, ton: [.045, .075, .10], werte: () => [['Düse', Math.round((S.d || Z.d) * 100) + ' % offen'], ['Rad', 'immer gleich schnell']]};
 };

@@ -10,6 +10,7 @@ body:not(.neon){background:#02060d;font-family:Barlow,"Segoe UI",sans-serif}
 @keyframes gefunden{0%,60%{box-shadow:0 0 0 2px #6fe3ff,0 0 26px rgba(60,200,255,.6);border-radius:14px}100%{box-shadow:0 0 0 2px rgba(111,227,255,0)}}
 /* Meer am Handy: dunkler Verlauf bis ganz unten statt harter Kante über der Leiste */
 @media (max-width:640px){body[data-modus=tauchen] #zeit::before{bottom:calc(-1*var(--rand) - 130px);height:530px}body[data-modus=tauchen] #leiste{z-index:21}}
+@media (min-width:641px) and (orientation:portrait),(min-width:641px) and (max-width:1000px) and (min-height:561px){body[data-modus=tauchen] #zeit::before{width:820px;height:640px;background:radial-gradient(ellipse at 0 100%,rgba(2,9,17,.95),rgba(2,9,17,.80) 46%,rgba(2,9,17,0) 71%)}}
 /* Flache Fenster: Zeichen und Wort haben im niedrigen Knopf Platz */
 @media (max-height:560px) and (orientation:landscape){#kopf nav:has(.wahl) .pille{gap:2px}#kopf nav:has(.wahl) .pille svg{width:20px;height:20px}}
 /* Name auf der Sonne: warmer Schein statt Türkis */

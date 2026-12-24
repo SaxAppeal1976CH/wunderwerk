@@ -40,7 +40,7 @@ function tourSchritt() { const o = T; if (!o || !o.frei) return; o.i++; if (o.i 
 function an(modus, a) { api = a; flaeche(); gesten(); AK = modus; cv.style.display = pi.style.display = ''; altP = null; leer(); }
 function aus() { tourHalt(); AK = null; Z.clear(); cv.style.display = pi.style.display = 'none'; pi.innerHTML = ''; }
 const leiste = (L, an2) => { $('#leiste').innerHTML = L.map(([k, n, c]) => `<button data-al="${k}" class="${c || ''}${k === an2 ? ' an' : ''}" style="--tf:${c === 'stell' ? '#ffc24a' : '#6fe3ff'}"><b>${n}</b></button>`).join(''); };
-let altT = ['', '', '']; const texte = (g, k, w) => { const h = w.map(([a, b]) => `<span><em>${a}</em>${b}</span>`).join(''), z = [g, k, h]; if (altT[0] !== g || $('#gross').textContent !== g) $('#gross').textContent = g; if ($('#klein').textContent !== k) $('#klein').textContent = k; if (altT[2] !== h || !$('#werte').innerHTML && h) $('#werte').innerHTML = h; altT = z; };
+let altT = ['', '', '']; const texte = (g, k, w) => { const h = w.map(([a, b]) => `<span><em>${a}</em>${b}</span>`).join(''), z = [g, k, h]; if (altT[0] !== g || $('#gross').textContent !== g) $('#gross').textContent = g; if ($('#klein').textContent !== k) $('#klein').textContent = k; if (altT[2] !== h || !$('#werte').innerHTML !== !h) $('#werte').innerHTML = h; altT = z; };
 // ---------- Bausteine ----------
 const quad = (L, x0, x1, z0, z1, y) => { for (const [x, z] of [[x0, z0], [x1, z0], [x1, z1], [x0, z0], [x1, z1], [x0, z1]]) L.push(x, y, z, 0, 1, 0, 0, 0); return L; }, LICHT = {glas: false, al: 1, ohneSchatten: true};
 // ein Auto zu wenigen festen Netzen verschmelzen, damit viele davon ins Bild passen
